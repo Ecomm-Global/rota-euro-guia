@@ -7,9 +7,11 @@
 //   node loja.mjs pendencia --loja <subpasta> --item "..." --etapa 2 --espera cliente|agente [--situacao "a fazer"|feito|decidido]
 //   node loja.mjs proximo   --loja <subpasta> --texto "..."
 //   node loja.mjs estado    --loja <subpasta> --campo "Loja" --valor "com senha"
+//   node loja.mjs secao     --loja <subpasta> --titulo "Tema" --texto "- linha 1\n- linha 2" | --arquivo <texto.md>
+//                           troca o corpo de uma seção livre: Tema, Marketing e anúncios, Ferramentas e acessos, Logins e contas
 //   node loja.mjs historico --loja <subpasta> --skill <nome> --texto "..."
 //   node loja.mjs faxina    --loja <subpasta> [--simular]     move para o histórico as pendências feitas ou decididas
-import { appendFileSync, existsSync, mkdirSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { coletarLoja } from "./coleta.mjs";
 import { paginaPainel } from "./painel.mjs";
@@ -177,6 +179,19 @@ if (modo === "criar") {
   }
   gravar(arquivo, texto);
   process.stdout.write("Estado atual gravado.\n");
+} else if (modo === "secao") {
+  const livres = ["Tema", "Marketing e anúncios", "Ferramentas e acessos", "Logins e contas"];
+  const titulo = livres.find((s) => s.toLowerCase() === String(unico.titulo || "").toLowerCase());
+  if (!titulo) sair(`--titulo deve ser uma das seções livres: ${livres.join(", ")}. Ficha, estado, trilha e pendências têm modo próprio.`);
+  let corpo = unico.arquivo ? readFileSync(resolve(unico.arquivo), "utf8") : String(unico.texto || "").replace(/\\n/g, "\n");
+  // Segredo nunca entra no arquivo da loja; o login (um e-mail) pode entrar, a senha não.
+  corpo = corpo.trim()
+    .replace(/\b(shp(at|ca|ss|pa)_[A-Za-z0-9]{8,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{16,}|EAA[A-Za-z0-9]{30,})\b/g, "[segredo removido]")
+    .replace(/((senha|password|token|secret)\s*[:=]\s*)\S+/gi, "$1[removido]");
+  if (!corpo) sair("Falta --texto ou --arquivo com o conteúdo da seção.");
+  if (/^#{1,2} /m.test(corpo)) sair("O texto da seção não pode ter título de nível 1 ou 2 (# ou ##): ele quebraria o formato do loja.md.");
+  gravar(arquivo, trocarSecao(exigirLoja(), titulo, corpo));
+  process.stdout.write(`Seção "${titulo}" gravada.\n`);
 } else if (modo === "historico") {
   exigirLoja();
   if (!unico.texto) sair("Falta --texto.");
@@ -202,7 +217,7 @@ if (modo === "criar") {
     process.stdout.write("Faxina gravada.\n");
   }
 } else {
-  sair("Uso: node loja.mjs criar|ficha|etapa|pendencia|proximo|estado|historico|faxina --loja <subpasta> ...");
+  sair("Uso: node loja.mjs criar|ficha|etapa|pendencia|proximo|estado|secao|historico|faxina --loja <subpasta> ...");
 }
 
 // O painel acompanha cada gravação: quem abre painel.html vê sempre o que está no loja.md.

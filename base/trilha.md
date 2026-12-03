@@ -11,10 +11,10 @@ O Guia situa a loja pela tabela "Trilha" do `loja.md` e confere com a evidência
 | 0 | Tipo de loja e primeiro produto | Minerador | analisar-produto | A Ficha traz tipo de loja e largura, e há ao menos um produto escolhido em `candidatos.md` ou cadastrado |
 | 1 | Fundação | Guia | instalar | A pasta das lojas tem `_sistema/`, o arquivo de regras e o git; `_sistema/registro/instalacao.md` não tem passo com "falhou" |
 | 2 | Ficha da loja | Guia | ficha-da-loja | A Ficha mínima está preenchida: endereço .myshopify.com, tipo de loja, largura, público, país, idioma, frete, prazo, devolução e cupom |
-| 3 | Loja montada | Loja | nova-loja | O `loja.md` cita o tema ao vivo e o de prévia e o mercado do país com opção de frete; identidade, coleções, home, página de produto, rodapé e páginas legais do país estão feitos |
+| 3 | Loja montada | Loja | montar-loja | O `loja.md` cita o tema ao vivo e o de prévia e o mercado do país com opção de frete; identidade, coleções, home, página de produto, rodapé e páginas legais do país estão feitos |
 | 4 | Produtos | Produtos | importar-produto | Há ao menos um produto ativo, com fotos, na seção Produtos |
 | 5 | Prova social e ofertas | Produtos | ofertas | Cada item da lista da etapa está feito ou decidido com o cliente |
-| 6 | Lançamento | Loja | lancamento | Há relatório de conferência com veredito para abrir, pedido de teste concluído, e o estado diz que a loja está aberta |
+| 6 | Lançamento | Loja | lancar-loja | Há relatório de conferência com veredito para abrir, pedido de teste concluído, e o estado diz que a loja está aberta |
 | 7 | Fornecedor | Operação | fornecedor | O estado cita como os pedidos chegam ao fornecedor; depois da primeira venda, há cotação dos produtos vendidos |
 | 8 | Medição | Tráfego | rastreamento | O estado cita a compra de teste chegando nas plataformas de anúncio e qual reforço de rastreamento foi escolhido |
 | 9 | Primeira campanha | Criativos e Tráfego | criativos, plano-de-campanha | Há um plano de campanha aprovado, os criativos dela e a campanha criada |

@@ -73,7 +73,7 @@ Ordem dos próximos passos: primeiro o que impede a loja de vender ou a põe em 
 
 Pergunte qual passo ele quer. Depois do sim:
 
-1. Veja se a skill do passo está na lista de skills desta conversa (o nome vem com o módulo na frente, como `loja:nova-loja`).
+1. Veja se a skill do passo está na lista de skills desta conversa (o nome vem com o módulo na frente, como `loja:montar-loja`).
 2. Se está, chame-a nesta conversa e passe o que já leu: a loja, o endereço .myshopify.com da Ficha e a pendência por extenso. Daí em diante valem as aprovações daquela skill.
 3. Se não está, use a skill `modo-guiado`: o caminho manual da etapa, um passo por vez. Não faça por conta própria o trabalho de um módulo que não está instalado.
 4. Se o passo é do próprio Guia (instalação, Ficha, faxina, painel, atualização), chame a skill do Guia.

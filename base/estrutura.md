@@ -34,7 +34,7 @@ O nome da subpasta da loja é curto, em minúsculas, com letras, números e híf
 ├── marketing/            estratégia, público, produtos foco, campanhas, aprendizados, resumos/
 ├── atendimento/          regras, modelos de resposta e registro de casos (sem dados pessoais)
 ├── criativos/            uma pasta por campanha
-├── dados/                dados brutos: produtos/, lancamento/, fornecedor/, painel/
+├── dados/                dados brutos: loja/, produtos/, lancamento/, fornecedor/, painel/
 ├── assets/               medidas, referências do fornecedor, imagens (mídia fora do git)
 └── tema/                 cópia do repositório do tema (fora do git da pasta das lojas)
 ```
@@ -43,7 +43,7 @@ O nome da subpasta da loja é curto, em minúsculas, com letras, números e híf
 |---|---|---|
 | `loja.md`, `historico.md`, `painel.html` | Guia | Ao criar a Ficha da loja |
 | `produtos/` | Módulo Produtos | No primeiro cadastro |
-| `tema/`, `dados/lancamento/` | Módulo Loja | Na montagem e na conferência de lançamento |
+| `tema/`, `dados/tema.json`, `dados/loja/`, `dados/lancamento/` | Módulo Loja | Na montagem e na conferência de lançamento |
 | `atendimento/`, `dados/fornecedor/` | Módulo Operação | Ao configurar atendimento ou fornecedor |
 | `criativos/` | Módulo Criativos | Na primeira campanha |
 | `marketing/`, `dados/painel/` | Módulo Tráfego | No primeiro plano |
