@@ -6,9 +6,9 @@ allowed-tools: Bash(node *)
 
 # Ritmo
 
-Aponta o que o calendário da loja pede. Quem faz é o módulo de cada linha, ou o cliente pelo caminho manual.
+Aponta o que o calendário da loja pede. Quem faz é o módulo de cada linha, ou o usuário pelo caminho manual.
 
-> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao cliente a cada vez.
+> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao usuário a cada vez.
 
 ## O que lê
 
@@ -28,7 +28,7 @@ Para conferir uma linha do ritmo, olhe só a evidência que a tabela pede: se o 
 
 Só a linha no registro de uso.
 
-## O que fica com o cliente
+## O que fica com o usuário
 
 Escolher o que fazer primeiro.
 
@@ -67,7 +67,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill ritmo --loja <subp
 
 ## Modos
 
-| O cliente diz | Alcance |
+| O usuário diz | Alcance |
 |---|---|
 | "o que faço hoje", "o que está atrasado" | a loja da conversa, ou todas se ele não disser |
 | "ritmo de todas as lojas" | todas |
@@ -80,7 +80,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill ritmo --loja <subp
 
 ## Próximo passo
 
-O item que o cliente escolher, pela skill do módulo ou pelo `modo-guiado`.
+O item que o usuário escolher, pela skill do módulo ou pelo `modo-guiado`.
 
 ## Erros já corrigidos
 

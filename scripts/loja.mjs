@@ -4,7 +4,7 @@
 //   node loja.mjs criar     --loja <subpasta> [--nome "Nome provisório"]
 //   node loja.mjs ficha     --loja <subpasta> --campo "País de venda" --valor "Alemanha" [--campo ... --valor ...]
 //   node loja.mjs etapa     --loja <subpasta> --n 3 --situacao "em andamento"
-//   node loja.mjs pendencia --loja <subpasta> --item "..." --etapa 2 --espera cliente|agente [--situacao "a fazer"|feito|decidido]
+//   node loja.mjs pendencia --loja <subpasta> --item "..." --etapa 2 --espera usuário|agente [--situacao "a fazer"|feito|decidido]
 //                           --item pode se repetir: a mesma situação, etapa e espera valem para todos
 //   node loja.mjs proximo   --loja <subpasta> --texto "..."
 //   node loja.mjs estado    --loja <subpasta> --campo "Loja" --valor "com senha"
@@ -19,7 +19,7 @@ import { join, resolve } from "node:path";
 import { coletarLoja } from "./coleta.mjs";
 import { paginaPainel } from "./painel.mjs";
 import {
-  ESPERA, FAMILIAS, FICHA_CAMPOS, FICHA_MINIMA, FICHA_PADRAO, SITUACOES_ETAPA, SITUACOES_PENDENCIA, VAZIO,
+  ESPERA, quemEspera, FAMILIAS, FICHA_CAMPOS, FICHA_MINIMA, FICHA_PADRAO, SITUACOES_ETAPA, SITUACOES_PENDENCIA, VAZIO,
   etapasDaTrilha, gravar, hoje, ler, lerLoja, linhaTabela, sair, secao, situarPasta, tabela, trocarSecao,
 } from "./lib/comum.mjs";
 
@@ -73,7 +73,7 @@ function modelo(nome) {
     "- Loja: ainda não criada", `- Pagamentos ativos: ${VAZIO}`, `- Mercados: ${VAZIO}`, "- Próximo passo: completar a Ficha da loja", "",
     "## Trilha", "", "| Etapa | Nome | Situação | Desde |", "|---|---|---|---|", ...trilha, "",
     "## Pendências", "", "| Item | Etapa | Situação | Espera quem |", "|---|---|---|---|",
-    linhaTabela(["Completar a Ficha mínima da loja", 2, "a fazer", "cliente"]), "",
+    linhaTabela(["Completar a Ficha mínima da loja", 2, "a fazer", "usuário"]), "",
     "## Produtos", "", "| Nome | Handle | Preço | Coleção | Fornecedor |", "|---|---|---|---|---|", "",
     "## Tema", "", "(a preencher pelo módulo Loja: repositório, tema ao vivo, tema de prévia, link de prévia)", "",
     "## Marketing e anúncios", "", "(a preencher: gerenciador de negócios, conta de anúncio, pixel, Google Ads, Merchant Center)", "",
@@ -164,18 +164,18 @@ if (modo === "criar") {
   if (!itens.length) sair("Falta --item.");
   const s = String(unico.situacao || "a fazer").toLowerCase();
   if (!SITUACOES_PENDENCIA.includes(s)) sair(`--situacao deve ser: ${SITUACOES_PENDENCIA.join(", ")}.`);
-  const linhas = tabela(secao(texto, "Pendências")).map((l) => [l["Item"], l["Etapa"], l["Situação"], l["Espera quem"]]);
+  const linhas = tabela(secao(texto, "Pendências")).map((l) => [l["Item"], l["Etapa"], l["Situação"], quemEspera(l["Espera quem"])]);
   // --item pode se repetir: a mesma situação, etapa e espera valem para todos, numa gravação só.
   const feito = [];
   for (const item of itens) {
     const i = linhas.findIndex((l) => l[0].toLowerCase() === item.toLowerCase());
     if (i >= 0) {
       linhas[i][2] = s;
-      if (unico.espera) linhas[i][3] = unico.espera.toLowerCase();
+      if (unico.espera) linhas[i][3] = quemEspera(unico.espera);
       if (unico.etapa) linhas[i][1] = unico.etapa;
       feito.push(`Pendência atualizada: ${s}.`);
     } else {
-      const espera = String(unico.espera || "").toLowerCase();
+      const espera = quemEspera(unico.espera);
       if (!ESPERA.includes(espera)) sair(`--espera deve ser: ${ESPERA.join(" ou ")} (pendência nova: "${item}"). Nada foi gravado.`);
       linhas.push([item, unico.etapa || "", s, espera]);
       feito.push("Pendência acrescentada.");
@@ -241,11 +241,11 @@ if (modo === "criar") {
   process.stdout.write("Linha gravada em historico.md\n");
 } else if (modo === "faxina") {
   let texto = exigirLoja();
-  const todas = tabela(secao(texto, "Pendências")).map((l) => [l["Item"], l["Etapa"], l["Situação"], l["Espera quem"]]);
+  const todas = tabela(secao(texto, "Pendências")).map((l) => [l["Item"], l["Etapa"], l["Situação"], quemEspera(l["Espera quem"])]);
   const saem = todas.filter((l) => ["feito", "decidido"].includes(String(l[2]).toLowerCase()));
   const ficam = todas.filter((l) => !saem.includes(l));
-  // Primeiro o que espera o cliente, depois o que é do agente; dentro de cada grupo, a ordem em que estavam.
-  const ordenadas = [...ficam.filter((l) => String(l[3]).toLowerCase() === "cliente"), ...ficam.filter((l) => String(l[3]).toLowerCase() !== "cliente")];
+  // Primeiro o que espera o usuário, depois o que é do agente; dentro de cada grupo, a ordem em que estavam.
+  const ordenadas = [...ficam.filter((l) => String(l[3]).toLowerCase() === "usuário"), ...ficam.filter((l) => String(l[3]).toLowerCase() !== "usuário")];
   process.stdout.write(`Saem das pendências e vão para o histórico (${saem.length}):\n` + (saem.map((l) => `- [etapa ${l[1] || "?"}] ${l[0]} (${l[2]})`).join("\n") || "- nada") + "\n");
   process.stdout.write(`Ficam (${ordenadas.length}), nesta ordem:\n` + (ordenadas.map((l) => `- [etapa ${l[1] || "?"}] ${l[0]} (espera: ${l[3]})`).join("\n") || "- nada") + "\n");
   if ("simular" in unico) {

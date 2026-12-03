@@ -1,4 +1,4 @@
-// Guia: instala o programa do GitHub (gh) na pasta pessoal do cliente, sem instalador e sem senha do computador.
+// Guia: instala o programa do GitHub (gh) na pasta pessoal do usuário, sem instalador e sem senha do computador.
 // Uso: node ferramenta.mjs gh
 //
 // Por que existe: o instalador .pkg do gh não é assinado, e o Mac bloqueia a abertura com dois cliques.
@@ -6,7 +6,7 @@
 // confere o arquivo contra a lista de conferência da própria versão, confere a assinatura do GitHub
 // e só então copia para ~/.local/bin/gh. Se qualquer conferência falhar, nada é instalado.
 //
-// Só roda depois do sim do cliente (o aplicativo pede a permissão: este script não é liberado pelo gancho).
+// Só roda depois do sim do usuário (o aplicativo pede a permissão: este script não é liberado pelo gancho).
 import { createHash } from "node:crypto";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, platform, tmpdir } from "node:os";
@@ -84,7 +84,7 @@ try {
   process.stdout.write(`OK      Programa do GitHub instalado: ${v.saida.split("\n")[0]}\n        Onde: ${destino}\n        Conferido: lista de conferência da versão e assinatura do GitHub.\n`);
   const noCaminho = (process.env.PATH || "").split(":").includes(destinoPasta) || /\.local\/bin/.test(ler(join(homedir(), ".zshrc")) || "");
   if (!noCaminho) process.stdout.write(`ATENÇÃO O Terminal ainda não enxerga a pasta ~/.local/bin. O passo "Claude Code no Terminal" do manual "Instalar no Mac" acerta isso.\n`);
-  process.stdout.write("Falta o login, que é do cliente: no Terminal, gh auth login (GitHub.com, HTTPS, Yes, Login with a web browser).\n");
+  process.stdout.write("Falta o login, que é do usuário: no Terminal, gh auth login (GitHub.com, HTTPS, Yes, Login with a web browser).\n");
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

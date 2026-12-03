@@ -1,7 +1,7 @@
-// Guia: cópia privada da pasta das lojas no GitHub. O login é sempre do cliente (gh auth login).
+// Guia: cópia privada da pasta das lojas no GitHub. O login é sempre do usuário (gh auth login).
 // Uso:
 //   node github.mjs situacao [--pasta <pasta-das-lojas>]
-//   node github.mjs criar --nome <nome-do-repositorio> [--pasta ...]     cria o repositório PRIVADO e envia (só depois do sim do cliente)
+//   node github.mjs criar --nome <nome-do-repositorio> [--pasta ...]     cria o repositório PRIVADO e envia (só depois do sim do usuário)
 //   node github.mjs guardar --mensagem "..." [--pasta ...]               commit do que mudou e envio, se houver cópia no GitHub
 import { existsSync } from "node:fs";
 import { join, resolve, basename, sep } from "node:path";
@@ -51,7 +51,7 @@ if (modo === "situacao") {
     `Git: ${s.git ? "instalado" : "NÃO instalado"}`,
     `Pasta das lojas é repositório: ${s.repositorio ? "sim" : "não"}`,
     `gh (GitHub): ${s.gh ? "instalado" : "NÃO instalado"}`,
-    `Conta do GitHub conectada: ${s.login || "nenhuma (o cliente precisa entrar: gh auth login)"}`,
+    `Conta do GitHub conectada: ${s.login || "nenhuma (o usuário precisa entrar: gh auth login)"}`,
     `Cópia no GitHub: ${s.remoto || "não há"}`,
     `Arquivos sem commit: ${s.semCommit}`,
   ].join("\n") + "\n");
@@ -61,7 +61,7 @@ if (modo === "situacao") {
   if (!s.gh) sair("O gh (GitHub) não está instalado neste computador.");
   const gh = achaGh();
   const c = conta(gh);
-  if (!c) sair("Nenhuma conta do GitHub conectada. O cliente entra com: gh auth login (escolhendo GitHub.com, HTTPS e o navegador).");
+  if (!c) sair("Nenhuma conta do GitHub conectada. O usuário entra com: gh auth login (escolhendo GitHub.com, HTTPS e o navegador).");
   if (s.remoto) sair(`Esta pasta já tem cópia no GitHub: ${s.remoto}. Nada foi criado.`, 0);
   const nome = String(a.nome && a.nome !== true ? a.nome : basename(pasta)).toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "");
   if (!nome) sair("Falta --nome.");

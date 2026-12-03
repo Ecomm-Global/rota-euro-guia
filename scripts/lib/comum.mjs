@@ -9,7 +9,7 @@ export const CATALOGO = "rota-euro";
 export const ARQUIVO_REGRAS = join(".claude", "rules", "rota-euro.md");
 export const VAZIO = "(a preencher)";
 
-// Valores com que toda Ficha nasce (padrão do produto, D123). O cliente pode trocar depois.
+// Valores com que toda Ficha nasce (padrão do produto, D123). O usuário pode trocar depois.
 export const FICHA_PADRAO = {
   "Frete": "Grátis",
   "Prazo de entrega": "8 a 12 dias úteis",
@@ -29,7 +29,12 @@ export const FICHA_MINIMA = [
 export const FAMILIAS = ["Moda", "Casa", "Beleza e bem-estar", "Pets", "Crianças", "Presentes e datas", "Variada"];
 export const SITUACOES_ETAPA = ["não começou", "em andamento", "pronta", "pulada"];
 export const SITUACOES_PENDENCIA = ["a fazer", "feito", "decidido"];
-export const ESPERA = ["cliente", "agente"];
+export const ESPERA = ["usuário", "agente"];
+// Pastas criadas antes da troca de nome guardam "cliente" nesta coluna: lê-se como "usuário".
+export function quemEspera(v) {
+  const t = String(v || "").trim().toLowerCase();
+  return ["cliente", "usuario", "usuário"].includes(t) ? "usuário" : t;
+}
 
 export function raizPlugin() {
   return resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -200,7 +205,7 @@ export function lerLoja(pastaLoja) {
     item: l["Item"],
     etapa: l["Etapa"],
     situacao: (l["Situação"] || "").toLowerCase(),
-    espera: (l["Espera quem"] || "").toLowerCase(),
+    espera: quemEspera(l["Espera quem"]),
   })).filter((p) => p.item && !/^<.*>$/.test(p.item));
   const faltaMinima = FICHA_MINIMA.filter((c) => !preenchido(ficha[c]));
   const faltaResto = FICHA_CAMPOS.filter((c) => !FICHA_MINIMA.includes(c) && !preenchido(ficha[c]));
@@ -226,7 +231,7 @@ export function lerLoja(pastaLoja) {
     etapaAtual: atual,
     pendencias,
     aFazer: pendencias.filter((p) => p.situacao === "a fazer"),
-    esperaCliente: pendencias.filter((p) => p.situacao === "a fazer" && p.espera === "cliente"),
+    esperaUsuario: pendencias.filter((p) => p.situacao === "a fazer" && p.espera === "usuário"),
     concluidas: pendencias.filter((p) => p.situacao === "feito" || p.situacao === "decidido"),
     preenchido,
   };
@@ -298,7 +303,7 @@ export function registrar(arquivo, titulo, colunas, valores) {
 }
 
 export const COLUNAS_INSTALACAO = ["Quando", "Passo", "Resultado", "Detalhe"];
-export const COLUNAS_USO = ["Quando", "Skill", "Loja", "Pedido", "O que fez", "Sim do cliente", "Erro", "Próximo passo"];
+export const COLUNAS_USO = ["Quando", "Skill", "Loja", "Pedido", "O que fez", "Sim do usuário", "Erro", "Próximo passo"];
 
 export function registrarInstalacao(pastaLojas, passo, resultado, detalhe = "") {
   registrar(join(pastaLojas, "_sistema", "registro", "instalacao.md"), "Registro da instalação", COLUNAS_INSTALACAO, [agora(), passo, resultado, detalhe || "-"]);

@@ -41,15 +41,15 @@ export function paginaPainel(j) {
       `<span class="s${agoraE ? " agora" : ""}">${h(rot)}</span>`;
   }).join("\n");
 
-  const doAgente = j.aFazer.filter((p) => p.espera !== "cliente").slice(0, 3);
+  const doAgente = j.aFazer.filter((p) => p.espera !== "usuário").slice(0, 3);
   const proximos = doAgente.length
     ? `<ol class="lista">${doAgente.map((p, i) => `<li><b>${i + 1}</b><span>${h(p.item)}</span></li>`).join("")}</ol>`
     : "";
   const lead = j.estado.proximo ? `<p>${h(j.estado.proximo)}</p>` : (doAgente.length ? "" : `<p class="vazio">Nenhum passo anotado. Peça ao Claude: “onde estou?”.</p>`);
 
-  const espera = j.esperaCliente.length
-    ? `<ol class="lista">${j.esperaCliente.slice(0, 8).map((p, i) => `<li><b>${i + 1}</b><span>${h(p.item)}</span></li>`).join("")}</ol>` +
-      (j.esperaCliente.length > 8 ? `<p class="miudo">e mais ${j.esperaCliente.length - 8}; a lista inteira está no loja.md.</p>` : "")
+  const espera = j.esperaUsuario.length
+    ? `<ol class="lista">${j.esperaUsuario.slice(0, 8).map((p, i) => `<li><b>${i + 1}</b><span>${h(p.item)}</span></li>`).join("")}</ol>` +
+      (j.esperaUsuario.length > 8 ? `<p class="miudo">e mais ${j.esperaUsuario.length - 8}; a lista inteira está no loja.md.</p>` : "")
     : `<p class="vazio">Nada espera por você agora.</p>`;
 
   const preenchidos = Object.entries(f).filter(([c]) => tem(c));

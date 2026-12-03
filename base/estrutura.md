@@ -4,11 +4,11 @@ Onde cada coisa fica, quem grava e em que formato. Os scripts do Guia leem estes
 
 ## 1. A pasta das lojas
 
-Uma pasta só, escolhida pelo cliente na instalação. A conversa abre sempre nela.
+Uma pasta só, escolhida pelo usuário na instalação. A conversa abre sempre nela.
 
 ```
 <pasta das lojas>/
-├── CLAUDE.md                     do cliente: regras da operação dele (opcional; o produto não mexe)
+├── CLAUDE.md                     do usuário: regras da operação dele (opcional; o produto não mexe)
 ├── .claude/rules/rota-euro.md    regras do produto (gravado pela instalação, regravado na atualização)
 ├── .gitignore                    mídia, segredos e arquivos gerados ficam fora do git
 ├── candidatos.md                 produtos analisados antes de existir loja (etapa 0)
@@ -30,7 +30,7 @@ O nome da subpasta da loja é curto, em minúsculas, com letras, números e híf
 <loja>/
 ├── loja.md               arquivo de estado: Ficha, estado atual, trilha, pendências (modelo na seção 3)
 ├── historico.md          uma linha datada por etapa concluída, a mais recente embaixo
-├── painel.html           página que o cliente abre; gerada pelo Guia a partir do loja.md
+├── painel.html           página que o usuário abre; gerada pelo Guia a partir do loja.md
 ├── candidatos.md         produtos analisados para esta loja (etapa 0), no formato da seção 5
 ├── candidatos/           a folha de análise de cada produto e a página com as folhas
 ├── produtos/<handle>/    uma pasta por produto; oferta.md é a ficha de oferta
@@ -119,7 +119,7 @@ Atualizado em AAAA-MM-DD.
 
 | Item | Etapa | Situação | Espera quem |
 |---|---|---|---|
-| <o que falta, em uma frase> | 2 | a fazer | cliente |
+| <o que falta, em uma frase> | 2 | a fazer | usuário |
 
 ## Produtos
 
@@ -152,7 +152,7 @@ Atualizado em AAAA-MM-DD.
 | Estado atual, "Loja" | ainda não criada, com senha, aberta |
 | Trilha, "Situação" | não começou, em andamento, pronta, pulada |
 | Pendências, "Situação" | a fazer, feito, decidido |
-| Pendências, "Espera quem" | cliente, agente |
+| Pendências, "Espera quem" | usuário, agente |
 
 ### Como ler
 
@@ -188,8 +188,8 @@ Produtos analisados antes de existir loja.
 | <nome> | <página na loja que anuncia> | <onde os anúncios foram vistos> | <família do produto> | AAAA-MM-DD | candidatos/<arquivo>.md | em análise |
 ```
 
-- As duas linhas "pretendido" só existem no arquivo da raiz: são o que o cliente respondeu antes de ter loja. A Ficha da loja parte delas, e o cliente confirma.
-- **Decisão**: `em análise`, `escolhido em AAAA-MM-DD: <motivo>` ou `descartado em AAAA-MM-DD: <motivo>`. Quem decide é o cliente.
+- As duas linhas "pretendido" só existem no arquivo da raiz: são o que o usuário respondeu antes de ter loja. A Ficha da loja parte delas, e o usuário confirma.
+- **Decisão**: `em análise`, `escolhido em AAAA-MM-DD: <motivo>` ou `descartado em AAAA-MM-DD: <motivo>`. Quem decide é o usuário.
 - Quem lê: o Guia (tipo de loja e país para a Ficha, candidatos e escolha na situação e no painel), o módulo Produtos (a página da loja que anuncia como referência do cadastro, o preço e o custo estimado), a Operação (a cotação troca o custo estimado na ficha de oferta; a folha não é reescrita), os Criativos (a loja e os anúncios do bloco como ponto de partida) e o Tráfego (preço e custo para a conta do produto).
 - **Folha**: o arquivo da análise do produto, em `candidatos/`. No caminho manual, sem o módulo Minerador, a coluna fica com `-`.
 - `candidatos/painel.html` é a página com as folhas, gerada pelo módulo Minerador; fica fora do git.
@@ -197,7 +197,7 @@ Produtos analisados antes de existir loja.
 
 ## 6. Registro
 
-Fica em `_sistema/registro/` e só sai do computador se o cliente mandar. Sem segredos e sem dados de clientes da loja. As skills gravam pelo script do Guia, que tira do texto o que parecer token ou e-mail.
+Fica em `_sistema/registro/` e só sai do computador se o usuário mandar. Sem segredos e sem dados de clientes da loja. As skills gravam pelo script do Guia, que tira do texto o que parecer token ou e-mail.
 
 `instalacao.md`: uma linha por passo da instalação.
 
@@ -210,7 +210,7 @@ Fica em `_sistema/registro/` e só sai do computador se o cliente mandar. Sem se
 `uso.md`: uma linha por skill terminada.
 
 ```markdown
-| Quando | Skill | Loja | Pedido | O que fez | Sim do cliente | Erro | Próximo passo |
+| Quando | Skill | Loja | Pedido | O que fez | Sim do usuário | Erro | Próximo passo |
 |---|---|---|---|---|---|---|---|
 ```
 

@@ -1,6 +1,6 @@
 ---
 name: situacao
-description: Diz onde cada loja está na trilha do Ecomm Global - Rota Euro, o que falta, o que espera o cliente e quais são os próximos passos, e encaminha o passo escolhido ao módulo certo ou ao modo guiado. Não altera a loja. Use para "onde estou", "o que faço agora", "o que falta nesta loja", "situação das lojas".
+description: Diz onde cada loja está na trilha do Ecomm Global - Rota Euro, o que falta, o que espera o usuário e quais são os próximos passos, e encaminha o passo escolhido ao módulo certo ou ao modo guiado. Não altera a loja. Use para "onde estou", "o que faço agora", "o que falta nesta loja", "situação das lojas".
 allowed-tools: Bash(node *)
 ---
 
@@ -8,7 +8,7 @@ allowed-tools: Bash(node *)
 
 Lê, situa e encaminha. Não faz o trabalho dos módulos e não altera loja, tema nem contas de anúncio.
 
-> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao cliente a cada vez.
+> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao usuário a cada vez.
 
 ## O que lê
 
@@ -24,7 +24,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/trilha.mjs" etapa <n>
 
 Sem loja nenhuma, a linha `CANDIDATOS` da coleta é a situação: é a etapa 0, que anda antes de existir loja. Diga quantos produtos foram analisados e qual foi escolhido. Com produto escolhido, o próximo passo é a Ficha (`ficha-da-loja`), que parte do país e do tipo de loja gravados em `candidatos.md`. Sem escolhido, é escolher: as folhas estão em `candidatos/`. Sem nada analisado, é a etapa 0 pelo módulo Minerador ou pelo modo guiado.
 
-Com uma loja só na pasta, é dela que se fala. Com várias e sem o cliente dizer qual, mostre a visão geral e pergunte.
+Com uma loja só na pasta, é dela que se fala. Com várias e sem o usuário dizer qual, mostre a visão geral e pergunte.
 
 ## O que grava
 
@@ -33,7 +33,7 @@ Com uma loja só na pasta, é dela que se fala. Com várias e sem o cliente dize
 
 Não grava no `loja.md` nem no histórico: quem grava é a skill que executa o passo.
 
-## O que fica com o cliente
+## O que fica com o usuário
 
 Escolher o passo. O sim dado aqui escolhe o passo; não aprova mudança na loja.
 
@@ -98,7 +98,7 @@ Se nada foi encaminhado, o campo `--fez` leva só o quadro (`quadro da pasta: ne
 
 ## Modos
 
-| O cliente diz | Modo | Alcance |
+| O usuário diz | Modo | Alcance |
 |---|---|---|
 | "onde estou", "o que falta nesta loja", "o que faço agora" | Situação | uma loja |
 | "situação das lojas", "todas as lojas" | Visão geral | todas |
@@ -109,13 +109,13 @@ O que está atrasado e o que vence na semana é da skill `ritmo`. A faxina do `l
 
 - Não altera loja, tema, campanhas nem orçamento, e não publica nada.
 - Não usa o navegador nem a Shopify: não confere a loja ao vivo.
-- Não roda skills em cadeia sem o cliente no meio.
+- Não roda skills em cadeia sem o usuário no meio.
 - Não cria um segundo arquivo de situação: o `loja.md` continua sendo a única fonte.
 - Não trata a falta de padrões e países como erro: é o normal de quem não tem módulo.
 
 ## Próximo passo
 
-O passo que o cliente escolheu, pela skill do módulo ou pelo `modo-guiado`. Assunto novo, conversa nova: diga a ele que pode abrir outra conversa para o passo seguinte.
+O passo que o usuário escolheu, pela skill do módulo ou pelo `modo-guiado`. Assunto novo, conversa nova: diga a ele que pode abrir outra conversa para o passo seguinte.
 
 ## Erros já corrigidos
 

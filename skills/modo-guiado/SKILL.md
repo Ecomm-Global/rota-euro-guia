@@ -1,16 +1,16 @@
 ---
 name: modo-guiado
-description: Conduz o cliente pelo caminho manual de uma etapa da trilha, um passo por vez, conferindo o resultado e ajudando quando ele trava. Serve para a etapa cujo módulo não está instalado. Quem executa é o cliente. Use para "me guia nesta etapa", "como faço isso à mão", "não tenho o módulo", "modo guiado".
+description: Conduz o usuário pelo caminho manual de uma etapa da trilha, um passo por vez, conferindo o resultado e ajudando quando ele trava. Serve para a etapa cujo módulo não está instalado. Quem executa é o usuário. Use para "me guia nesta etapa", "como faço isso à mão", "não tenho o módulo", "modo guiado".
 allowed-tools: Bash(node *)
 ---
 
 # Modo guiado
 
-Para a etapa que não tem módulo instalado: você mostra o caminho, confere e ajuda. **Quem faz é o cliente.** Você não executa o trabalho que seria do módulo.
+Para a etapa que não tem módulo instalado: você mostra o caminho, confere e ajuda. **Quem faz é o usuário.** Você não executa o trabalho que seria do módulo.
 
 Funciona só com a trilha (`_sistema/base/trilha.md`). Padrões por tipo de loja e pastas de país não são necessários; se existirem em `_sistema/base/`, use-os para conferir.
 
-> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao cliente a cada vez.
+> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao usuário a cada vez.
 
 ## O que lê
 
@@ -32,7 +32,7 @@ Antes de qualquer passo na loja, confira a trava: sem a Ficha mínima, nada é f
 - Uma linha no `historico.md` quando a etapa fecha ou quando a conversa para no meio.
 - A linha no registro de uso. O painel da loja acompanha sozinho cada gravação.
 
-## O que fica com o cliente
+## O que fica com o usuário
 
 Executar cada passo: clicar, preencher, escolher, pagar, publicar. E dizer o que vê na tela quando você perguntar.
 
@@ -65,7 +65,7 @@ Executar cada passo: clicar, preencher, escolher, pagar, publicar. E dizer o que
 6. Cada coisa que ficar para depois vira pendência:
 
    ```
-   node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" pendencia --loja <subpasta> --item "<o que falta>" --etapa <n> --espera cliente
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" pendencia --loja <subpasta> --item "<o que falta>" --etapa <n> --espera usuário
    ```
 
 7. Ao fim da etapa, confira o "Pronta quando" com ele, item por item. Se fecha:
@@ -87,7 +87,7 @@ Executar cada passo: clicar, preencher, escolher, pagar, publicar. E dizer o que
 
 ## Modos
 
-| O cliente diz | O que fazer |
+| O usuário diz | O que fazer |
 |---|---|
 | "me guia", "como faço esta etapa" | A etapa atual da loja |
 | "me guia na etapa 5" | A etapa pedida, avisando se uma anterior ainda trava (a 6 trava a 9; a 8 vem antes da 9) |

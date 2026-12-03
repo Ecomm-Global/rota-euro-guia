@@ -102,7 +102,7 @@ export function coletarLoja(pastaLoja) {
     trilha: loja.trilha.map((e) => ({ ...e, modulo: def(e.n).modulo || "", skill: def(e.n).skill || "", prontaQuando: def(e.n).pronta || "" })),
     etapaAtual: loja.etapaAtual ? { ...loja.etapaAtual, modulo: def(loja.etapaAtual.n).modulo || "", skill: def(loja.etapaAtual.n).skill || "", prontaQuando: def(loja.etapaAtual.n).pronta || "" } : null,
     aFazer: loja.aFazer,
-    esperaCliente: loja.esperaCliente,
+    esperaUsuario: loja.esperaUsuario,
     concluidas: loja.concluidas,
     ultimaLinhaHistorico: ultimaHist.slice(0, 300),
     estadoDefasado: Boolean(loja.estado.atualizado && ultimaHist && ultimaHist.slice(2, 12) > loja.estado.atualizado),
@@ -144,7 +144,7 @@ function textoLoja(j) {
   else l.push("Etapa atual: todas as etapas prontas ou puladas");
   if (j.etapaAtual) l.push(`Pronta quando: ${j.etapaAtual.prontaQuando}`);
   l.push("Trilha: " + j.trilha.map((e) => `${e.n} ${e.situacao}`).join(" | "));
-  l.push(`Pendências a fazer: ${j.aFazer.length} (${j.esperaCliente.length} espera(m) o cliente)`);
+  l.push(`Pendências a fazer: ${j.aFazer.length} (${j.esperaUsuario.length} espera(m) o usuário)`);
   j.aFazer.slice(0, 12).forEach((p, i) => l.push(`  ${i + 1}. [etapa ${p.etapa || "?"}] ${p.item.slice(0, 220)} (${p.espera})`));
   if (j.aFazer.length > 12) l.push(`  ... e mais ${j.aFazer.length - 12}`);
   if (j.concluidas.length) l.push(`Concluídas esperando faxina: ${j.concluidas.length}`);

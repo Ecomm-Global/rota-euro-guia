@@ -1,16 +1,16 @@
 ---
 name: instalar
-description: Prepara a pasta das lojas do Ecomm Global - Rota Euro neste computador. Confere as ferramentas (Node, Git, GitHub), grava a base e as regras do produto, inicia o git e, com o sim do cliente, cria a cópia privada no GitHub. Use para "instale o Guia", "prepare a minha pasta de lojas", "continue a instalação", "a instalação parou".
+description: Prepara a pasta das lojas do Ecomm Global - Rota Euro neste computador. Confere as ferramentas (Node, Git, GitHub), grava a base e as regras do produto, inicia o git e, com o sim do usuário, cria a cópia privada no GitHub. Use para "instale o Guia", "prepare a minha pasta de lojas", "continue a instalação", "a instalação parou".
 allowed-tools: Bash(node *)
 ---
 
 # Instalar
 
-Deixa a pasta atual pronta para ser a **pasta das lojas** do cliente. É a etapa 1 da trilha (Fundação). Pode ser rodada de novo a qualquer momento: ela retoma de onde parou e não apaga nada.
+Deixa a pasta atual pronta para ser a **pasta das lojas** do usuário. É a etapa 1 da trilha (Fundação). Pode ser rodada de novo a qualquer momento: ela retoma de onde parou e não apaga nada.
 
-Fale com o cliente em português simples. Ele pode nunca ter usado um terminal: diga o que vai acontecer antes de cada pedido de permissão que o aplicativo mostrar.
+Fale com o usuário em português simples. Ele pode nunca ter usado um terminal: diga o que vai acontecer antes de cada pedido de permissão que o aplicativo mostrar.
 
-> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao cliente a cada vez.
+> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao usuário a cada vez.
 
 ## O que lê
 
@@ -21,9 +21,9 @@ Fale com o cliente em português simples. Ele pode nunca ter usado um terminal: 
 
 - `_sistema/base/` (base do produto), `.claude/rules/rota-euro.md` (regras), `_sistema/registro/` (registro), `.gitignore`, `candidatos.md`.
 - O git da pasta, com o primeiro commit.
-- Com o sim do cliente: um repositório **privado** na conta dele do GitHub, com a cópia da pasta.
+- Com o sim do usuário: um repositório **privado** na conta dele do GitHub, com a cópia da pasta.
 
-## O que fica com o cliente
+## O que fica com o usuário
 
 - Escolher a pasta e confirmar que é ela.
 - Instalar o Git e o Node, se faltarem (o manual de instalação mostra como), e fazer o login no GitHub. Você nunca digita senha nem código.
@@ -105,7 +105,7 @@ Então ofereça o próximo passo: criar a Ficha da primeira loja agora (skill `f
 
 ## Modos
 
-| O cliente diz | O que fazer |
+| O usuário diz | O que fazer |
 |---|---|
 | "instale", "prepare a pasta" | O caminho inteiro, do passo 1 ao 5 |
 | "continue a instalação", "a instalação parou" | `node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" ver instalacao`, diga onde parou e retome só o que falhou ou ficou adiado |
@@ -114,7 +114,7 @@ Então ofereça o próximo passo: criar a Ficha da primeira loja agora (skill `f
 ## O que não faz
 
 - Não digita senha, código nem dado de cartão, e não cria conta.
-- Não instala programas com comando que peça a senha do computador. O único programa que instala é o do GitHub, com o sim do cliente, na pasta pessoal dele.
+- Não instala programas com comando que peça a senha do computador. O único programa que instala é o do GitHub, com o sim do usuário, na pasta pessoal dele.
 - Não cria repositório público, e não cria nenhum repositório sem o sim.
 - Não mexe em nenhuma loja, e não cria a Ficha (isso é da skill `ficha-da-loja`).
 - Não apaga nem move arquivos que já estavam na pasta.

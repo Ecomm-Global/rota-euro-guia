@@ -8,7 +8,7 @@ allowed-tools: Bash(node *)
 
 A atualização do produto é conduzida por aqui. Ela troca os arquivos do produto (os plugins e a pasta `_sistema/base/`); não toca nas lojas, na Ficha nem no histórico.
 
-> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao cliente a cada vez.
+> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao usuário a cada vez.
 
 ## O que lê
 
@@ -21,7 +21,7 @@ A lista de plugins instalados e a versão gravada na pasta das lojas, pelo scrip
 - Um commit só com o arquivo de regras, quando ele mudou e a pasta tem git. O commit fica neste computador; nada é enviado ao GitHub.
 - Linhas no registro da instalação e a linha no registro de uso.
 
-## O que fica com o cliente
+## O que fica com o usuário
 
 Abrir uma conversa nova depois da atualização: a versão nova só vale nas conversas abertas depois dela.
 
@@ -60,7 +60,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill atualizar --loja -
 
 ## Modos
 
-| O cliente diz | O que fazer |
+| O usuário diz | O que fazer |
 |---|---|
 | "atualize" | O caminho inteiro |
 | "tem versão nova?", "que versão eu tenho?" | Só o passo 1 |
@@ -69,7 +69,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill atualizar --loja -
 
 - Não instala módulo novo nem desinstala nada.
 - Não mexe em loja, Ficha, histórico nem registro.
-- Não resolve acesso a repositório: convite e login são do cliente.
+- Não resolve acesso a repositório: convite e login são do usuário.
 
 ## Próximo passo
 

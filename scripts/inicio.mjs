@@ -28,11 +28,11 @@ try {
   linhas.push(`Pasta do Guia: ${raiz} (os scripts ficam em ${join(raiz, "scripts")}).`);
 
   if (onde.tipo === "fora") {
-    linhas.push("Esta pasta não é uma pasta das lojas preparada. Se o cliente quer usar esta pasta para as lojas dele, a skill guia:instalar prepara. Se a conversa é sobre outro assunto, ignore este aviso.");
+    linhas.push("Esta pasta não é uma pasta das lojas preparada. Se o usuário quer usar esta pasta para as lojas dele, a skill guia:instalar prepara. Se a conversa é sobre outro assunto, ignore este aviso.");
   } else {
     const pl = onde.pastaLojas;
     if (onde.tipo === "subpasta") {
-      linhas.push(`ATENÇÃO: a conversa abriu numa subpasta. A pasta das lojas é ${pl}. Diga ao cliente para abrir o Claude nela; daqui a base e as outras lojas não são alcançadas.`);
+      linhas.push(`ATENÇÃO: a conversa abriu numa subpasta. A pasta das lojas é ${pl}. Diga ao usuário para abrir o Claude nela; daqui a base e as outras lojas não são alcançadas.`);
     } else {
       linhas.push(`Pasta das lojas: ${pl}.`);
     }
@@ -78,7 +78,7 @@ try {
       for (const j of lojas.slice(0, LIMITE_LOJAS)) {
         const e = j.etapaAtual;
         const etapa = e ? `etapa ${e.n} ${e.nome}, ${e.situacao}` : "todas as etapas prontas";
-        const pend = `${j.aFazer.length} pendência(s) a fazer, ${j.esperaCliente.length} espera(m) o cliente`;
+        const pend = `${j.aFazer.length} pendência(s) a fazer, ${j.esperaUsuario.length} espera(m) o usuário`;
         const ficha = j.faltaMinima.length ? " · Ficha mínima incompleta" : "";
         const prox = j.estado.proximo ? ` · próximo: ${j.estado.proximo.slice(0, 140)}` : "";
         linhas.push(`- ${j.slug} (${j.nome.slice(0, 60)}): ${etapa} · ${pend}${ficha}${prox}`);

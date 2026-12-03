@@ -8,9 +8,9 @@ allowed-tools: Bash(node *)
 
 A Ficha é a fonte dos valores da loja: tudo o que os módulos escrevem na loja, nas políticas e nos anúncios sai dela. Sem a Ficha mínima, nada é feito na loja. É a etapa 2 da trilha.
 
-Os valores são do cliente. Você pergunta e grava; nunca preenche um campo com um valor que ele não deu, e nunca apresenta um valor como "o normal" sem ter de onde tirar.
+Os valores são do usuário. Você pergunta e grava; nunca preenche um campo com um valor que ele não deu, e nunca apresenta um valor como "o normal" sem ter de onde tirar.
 
-> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao cliente a cada vez.
+> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao usuário a cada vez.
 
 ## O que lê
 
@@ -28,7 +28,7 @@ Se existir `_sistema/base/paises/<país>/`, leia dali o que o país costuma pedi
 - Os campos da Ficha, a situação da etapa 2 e as pendências, sempre pelo script (ele mantém o formato que os outros scripts leem).
 - `painel.html` da loja: o script atualiza o painel a cada gravação.
 
-## O que fica com o cliente
+## O que fica com o usuário
 
 Todos os valores. E a decisão de quando a Ficha está boa.
 
@@ -36,7 +36,7 @@ Todos os valores. E a decisão de quando a Ficha está boa.
 
 ### Loja nova
 
-0. Veja na coleta a linha `CANDIDATOS`. Se o cliente analisou produtos antes de ter loja (etapa 0), o `candidatos.md` da pasta guarda o país e o tipo de loja que ele disse pretender e o produto que escolheu. **Parta dali**: repita os dois valores e pergunte se continuam valendo, em vez de perguntar do zero. "Ainda não sei" não é valor: pergunte. O valor só entra na Ficha depois da confirmação dele. Se há produto escolhido, cite qual é.
+0. Veja na coleta a linha `CANDIDATOS`. Se o usuário analisou produtos antes de ter loja (etapa 0), o `candidatos.md` da pasta guarda o país e o tipo de loja que ele disse pretender e o produto que escolheu. **Parta dali**: repita os dois valores e pergunte se continuam valendo, em vez de perguntar do zero. "Ainda não sei" não é valor: pergunte. O valor só entra na Ficha depois da confirmação dele. Se há produto escolhido, cite qual é.
 
 1. Combine o **nome da subpasta**: curto, em minúsculas, com letras, números e hífen. Não precisa ser o nome da loja. Se ele ainda não tem nome para a loja, use um provisório: ele serve só de título do arquivo. O campo "Nome da loja" da Ficha só recebe o nome definitivo, e até lá aparece como "(a preencher)".
 
@@ -49,8 +49,8 @@ Todos os valores. E a decisão de quando a Ficha está boa.
    | Bloco | Campos | Observação |
    |---|---|---|
    | O que a loja vende | Tipo de loja, Largura, Público | Tipo é uma das sete famílias: Moda, Casa, Beleza e bem-estar, Pets, Crianças, Presentes e datas, Variada. Largura: nichada (uma categoria só) ou big nicho (a família inteira); na Variada, "não se aplica". Se ele ainda não decidiu, é a etapa 0 da trilha: ofereça o modo guiado e deixe os campos como estão |
-   | Onde vende | País de venda, Idioma, Moeda | Um país por loja. Idioma e Moeda são os do país de venda (o que o comprador lê e paga). O nome da loja e o idioma do painel da Shopify são escolha do cliente ao criar a loja, e não precisam bater com isso |
-   | Condições | Devolução, Cupom de boas-vindas | Valem para a loja inteira e para as políticas. **Frete e Prazo de entrega não se perguntam**: a Ficha já nasce com "Grátis" e "8 a 12 dias úteis", o padrão do produto para toda loja. Diga isso em uma linha ao mostrar a Ficha; só mude se o cliente pedir outro valor. Na devolução e no cupom, se ele pedir uma sugestão, só sugira se houver a folha do país em `_sistema/base/paises/`, e diga que é sugestão; sem a folha, diga que não tem de onde tirar e que o valor pode vir depois |
+   | Onde vende | País de venda, Idioma, Moeda | Um país por loja. Idioma e Moeda são os do país de venda (o que o comprador lê e paga). O nome da loja e o idioma do painel da Shopify são escolha do usuário ao criar a loja, e não precisam bater com isso |
+   | Condições | Devolução, Cupom de boas-vindas | Valem para a loja inteira e para as políticas. **Frete e Prazo de entrega não se perguntam**: a Ficha já nasce com "Grátis" e "8 a 12 dias úteis", o padrão do produto para toda loja. Diga isso em uma linha ao mostrar a Ficha; só mude se o usuário pedir outro valor. Na devolução e no cupom, se ele pedir uma sugestão, só sugira se houver a folha do país em `_sistema/base/paises/`, e diga que é sugestão; sem a folha, diga que não tem de onde tirar e que o valor pode vir depois |
    | A loja na Shopify | Endereço .myshopify.com | Se a loja ainda não foi criada, o campo fica "(a preencher)" e isso vira o próximo passo |
    | Depois | Nome da loja, E-mail de atendimento, Domínio, Conta Google da loja, Dados da empresa, Tom dos textos | Podem ficar para depois. Pergunte uma vez se ele quer preencher algum agora |
 
@@ -63,7 +63,7 @@ Todos os valores. E a decisão de quando a Ficha está boa.
 3. Empresa: pergunte só se a abertura da empresa já está resolvida. Se não está, acrescente a pendência (ela não trava nada aqui):
 
    ```
-   node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" pendencia --loja <subpasta> --item "Resolver a abertura da empresa" --etapa 1 --espera cliente
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" pendencia --loja <subpasta> --item "Resolver a abertura da empresa" --etapa 1 --espera usuário
    ```
 
    Se havia produto escolhido antes da loja e o módulo Minerador está instalado, chame a skill `minerador:analisar-produto` para levar o escolhido para a pasta da loja nova. Sem o módulo, copie a linha do escolhido para `<loja>/candidatos.md`, no formato da seção 5 de `_sistema/base/estrutura.md`.
@@ -93,7 +93,7 @@ No registro de uso vão os nomes dos campos, não os valores.
 
 ## Modos
 
-| O cliente diz | Modo |
+| O usuário diz | Modo |
 |---|---|
 | "crie a ficha", "loja nova" | Loja nova |
 | "complete a ficha", "o que falta na ficha" | Completar |

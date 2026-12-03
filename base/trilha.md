@@ -13,7 +13,7 @@ O Guia situa a loja pela tabela "Trilha" do `loja.md` e confere com a evidência
 | 2 | Ficha da loja | Guia | ficha-da-loja | A Ficha mínima está preenchida: endereço .myshopify.com, tipo de loja, largura, público, país, idioma, frete, prazo, devolução e cupom |
 | 3 | Loja montada | Loja | montar-loja | O `loja.md` cita o tema ao vivo e o de prévia e o mercado do país com opção de frete; identidade, coleções, home, página de produto, rodapé e páginas legais do país estão feitos |
 | 4 | Produtos | Produtos | cadastrar-produto | Há ao menos um produto ativo, com fotos, na seção Produtos |
-| 5 | Prova social e ofertas | Produtos | ofertas | Cada item da lista da etapa está feito ou decidido com o cliente |
+| 5 | Prova social e ofertas | Produtos | ofertas | Cada item da lista da etapa está feito ou decidido com o usuário |
 | 6 | Lançamento | Loja | lancar-loja | Há relatório de conferência com veredito para abrir, pedido de teste concluído, e o estado diz que a loja está aberta |
 | 7 | Fornecedor | Operação | fornecedor | O estado cita como os pedidos chegam ao fornecedor; depois da primeira venda, há cotação dos produtos vendidos |
 | 8 | Medição | Tráfego | rastreamento | O estado cita a compra de teste chegando nas plataformas de anúncio e qual reforço de rastreamento foi escolhido |
@@ -25,12 +25,12 @@ Como ler:
 - **Etapa atual**: a primeira que não está pronta nem pulada, a partir da 1.
 - A etapa 0 não trava as seguintes: quem já tem loja ou produto pula. Ela é a única que anda antes de existir loja: nesse caso a evidência é o `candidatos.md` da pasta das lojas, e a Ficha parte do país e do tipo de loja gravados nele.
 - As etapas 5 e 7 não travam as seguintes. A 6 trava a 9: não se anuncia loja com senha. A 8 vem antes da 9.
-- Sem evidência, a resposta é "não conferi", seguida de uma pergunta ao cliente. Não conclua que algo foi feito porque etapas seguintes existem.
+- Sem evidência, a resposta é "não conferi", seguida de uma pergunta ao usuário. Não conclua que algo foi feito porque etapas seguintes existem.
 - Abrir empresa não é etapa desta trilha. Pergunte só se já está resolvido.
 
 ## Caminho manual de cada etapa
 
-Para quem não tem o módulo da etapa. No modo guiado, quem executa é o cliente; o Guia mostra um passo por vez, confere o resultado e ajuda quando ele trava. Tudo o que é publicar, ativar, pagar ou enviar continua sendo do cliente.
+Para quem não tem o módulo da etapa. No modo guiado, quem executa é o usuário; o Guia mostra um passo por vez, confere o resultado e ajuda quando ele trava. Tudo o que é publicar, ativar, pagar ou enviar continua sendo do usuário.
 
 ### Etapa 0: Tipo de loja e primeiro produto
 
@@ -41,26 +41,26 @@ Para quem não tem o módulo da etapa. No modo guiado, quem executa é o cliente
 5. Conferir se o mesmo item aparece em mais de uma loja: é sinal de que os fornecedores o têm.
 6. Escolher o primeiro produto e marcar a decisão em `candidatos.md`.
 
-Com o módulo Minerador, os passos 3 a 5 saem do site: o cliente copia o bloco dos produtos pelo botão "Analisar com o Claude", cola na conversa e recebe uma folha de análise por produto. A escolha continua sendo dele.
+Com o módulo Minerador, os passos 3 a 5 saem do site: o usuário copia o bloco dos produtos pelo botão "Analisar com o Claude", cola na conversa e recebe uma folha de análise por produto. A escolha continua sendo dele.
 
 O preço de partida é o da loja de onde o produto veio. Custo, antes da primeira venda, é estimativa e fica marcado como estimativa.
 
 ### Etapa 1: Fundação
 
-É feita pelo Guia (skill instalar), que todo mundo tem. O que ela deixa pronto: as ferramentas conferidas, a pasta das lojas com `_sistema/` e as regras, o git e, com o sim do cliente, a cópia privada da pasta no GitHub.
+É feita pelo Guia (skill instalar), que todo mundo tem. O que ela deixa pronto: as ferramentas conferidas, a pasta das lojas com `_sistema/` e as regras, o git e, com o sim do usuário, a cópia privada da pasta no GitHub.
 
 Contas desta etapa: Claude e GitHub. A conta da Shopify é criada quando a loja for montada (etapa 3).
 
 ### Etapa 2: Ficha da loja
 
-É feita pelo Guia (skill ficha-da-loja). Os valores vêm do cliente: nenhum é sugerido como se fosse fato.
+É feita pelo Guia (skill ficha-da-loja). Os valores vêm do usuário: nenhum é sugerido como se fosse fato.
 
 ### Etapa 3: Loja montada
 
 1. Criar a loja na Shopify e anotar o endereço .myshopify.com na Ficha.
 2. Criar o mercado do país de venda, com a moeda e o idioma certos, **e a opção de frete desse mercado**. Mercado sem opção de frete faz os produtos aparecerem como esgotados. Desativar os mercados onde não se vende, em vez de apagar.
 3. Deixar só o aviso de cookies da Shopify; desligar o do tema.
-4. Trabalhar sempre numa cópia não publicada do tema. O tema ao vivo só muda quando o cliente publica.
+4. Trabalhar sempre numa cópia não publicada do tema. O tema ao vivo só muda quando o usuário publica.
 5. Identidade: nome que caiba no tipo de loja inteiro (nunca num produto só), logotipo de letras, paleta e par de letras. Gravar na Ficha.
 6. Coleções e menus conforme o tipo de loja. Coleção vazia não pode mostrar produto de demonstração.
 7. Home, página de produto e rodapé. Frete, prazo, devolução e cupom iguais aos da Ficha em todos os lugares.
@@ -79,9 +79,9 @@ Contas desta etapa: Claude e GitHub. A conta da Shopify é criada quando a loja 
 
 ### Etapa 5: Prova social e ofertas
 
-Um item por vez; cada um termina feito ou decidido com o cliente.
+Um item por vez; cada um termina feito ou decidido com o usuário.
 
-1. Desconto por quantidade no produto, com os percentuais que o cliente definir: em Descontos, um desconto automático por degrau, do tipo valor de desconto em produtos, restrito ao produto e com quantidade mínima de itens. Restrito ao produto, ele conta só as peças dele; para todos os produtos, contaria o carrinho inteiro.
+1. Desconto por quantidade no produto, com os percentuais que o usuário definir: em Descontos, um desconto automático por degrau, do tipo valor de desconto em produtos, restrito ao produto e com quantidade mínima de itens. Restrito ao produto, ele conta só as peças dele; para todos os produtos, contaria o carrinho inteiro.
 2. Kits com produtos que se completam, só se o desconto do kit existir de verdade.
 3. Fotos do produto em uso. Foto gerada nunca é apresentada como foto de cliente; o título da seção é neutro.
 4. Avaliações só de clientes reais. Loja nova fica sem avaliações até tê-las.
@@ -98,19 +98,19 @@ Conferir antes de abrir:
 2. Frete, prazo e devolução iguais na Ficha, nas páginas de produto e nas políticas.
 3. Todos os links do menu e do rodapé funcionando.
 4. Nenhum texto de demonstração do tema, nenhum produto de exemplo, nenhum texto em outro idioma.
-5. E-mail da loja, nesta ordem: caixa de e-mail no domínio; registros de DNS; remetente da Shopify no endereço do domínio, autenticado; a caixa recebida e respondida pelo e-mail que o cliente lê todo dia; teste de ida e volta.
+5. E-mail da loja, nesta ordem: caixa de e-mail no domínio; registros de DNS; remetente da Shopify no endereço do domínio, autenticado; a caixa recebida e respondida pelo e-mail que o usuário lê todo dia; teste de ida e volta.
 6. Domínio próprio no checkout.
 7. Um pedido de teste concluído até o pagamento, com a confirmação chegando do endereço do domínio.
 8. As pendências que o país de venda acrescenta.
 
-Tirar a senha da loja é do cliente.
+Tirar a senha da loja é do usuário.
 
 ### Etapa 7: Fornecedor
 
 1. Antes da primeira venda, nada de cotação: os dados do produto vêm das páginas que vendem o mesmo item.
 2. Depois da primeira venda de um produto, pedir a cotação dele ao fornecedor, com a quantidade real.
-3. Conectar o aplicativo do fornecedor à loja, se houver. Instalar é do cliente.
-4. Gravar o custo real e trocar a estimativa pela cotação. Pagar é sempre do cliente.
+3. Conectar o aplicativo do fornecedor à loja, se houver. Instalar é do usuário.
+4. Gravar o custo real e trocar a estimativa pela cotação. Pagar é sempre do usuário.
 
 ### Etapa 8: Medição
 
@@ -125,21 +125,21 @@ Rastreamento é o que faz a plataforma de anúncio saber qual anúncio gerou qua
 ### Etapa 9: Primeira campanha
 
 1. Conferir que a loja está pronta para anunciar: oferta com kit ou desconto por quantidade, vídeos do produto, tabela de medidas, fotos padronizadas, produtos relacionados, página boa no celular, compra de teste chegando nas plataformas.
-2. Fazer a conta do produto: preço, custo, e quanto se pode gastar para vender uma unidade. O custo e as taxas são informados pelo cliente.
+2. Fazer a conta do produto: preço, custo, e quanto se pode gastar para vender uma unidade. O custo e as taxas são informados pelo usuário.
 3. Olhar os anúncios de quem vende o mesmo produto, para inspirar e nunca copiar.
 4. Produzir os criativos.
 5. Montar a campanha, com nomes e UTMs, e criar pausada.
-6. Ativar é do cliente, e o orçamento é ele quem define.
+6. Ativar é do usuário, e o orçamento é ele quem define.
 
 ### Etapa 10: Operação
 
-1. Toda semana: comparar gasto e vendas com a semana anterior e decidir o que cortar, manter e aumentar. As mudanças nas campanhas são do cliente.
+1. Toda semana: comparar gasto e vendas com a semana anterior e decidir o que cortar, manter e aumentar. As mudanças nas campanhas são do usuário.
 2. Todo mês: rever metas, produtos em foco e o plano do mês seguinte.
 3. Todo dia com loja aberta: responder clientes e acompanhar envios.
 
 ## Ritmo
 
-O que se repete depois que a loja abre. O Guia só aponta; quem faz é o módulo da linha, ou o cliente pelo caminho manual.
+O que se repete depois que a loja abre. O Guia só aponta; quem faz é o módulo da linha, ou o usuário pelo caminho manual.
 
 | Quando | O quê | Em dia quando | Módulo |
 |---|---|---|---|
