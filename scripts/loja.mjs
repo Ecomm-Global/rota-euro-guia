@@ -17,7 +17,7 @@ import { join, resolve } from "node:path";
 import { coletarLoja } from "./coleta.mjs";
 import { paginaPainel } from "./painel.mjs";
 import {
-  ESPERA, FAMILIAS, FICHA_CAMPOS, FICHA_MINIMA, SITUACOES_ETAPA, SITUACOES_PENDENCIA, VAZIO,
+  ESPERA, FAMILIAS, FICHA_CAMPOS, FICHA_MINIMA, FICHA_PADRAO, SITUACOES_ETAPA, SITUACOES_PENDENCIA, VAZIO,
   etapasDaTrilha, gravar, hoje, ler, lerLoja, linhaTabela, sair, secao, situarPasta, tabela, trocarSecao,
 } from "./lib/comum.mjs";
 
@@ -66,7 +66,7 @@ function modelo(nome) {
   return [
     `# ${nome}`, "",
     "## Ficha", "", "| Campo | Valor |", "|---|---|",
-    ...FICHA_CAMPOS.map((c) => linhaTabela([c, c === "Cupom soma com desconto por quantidade" ? "não" : VAZIO])), "",
+    ...FICHA_CAMPOS.map((c) => linhaTabela([c, FICHA_PADRAO[c] || VAZIO])), "",
     "## Estado atual", "", `Atualizado em ${d}.`, "",
     "- Loja: ainda não criada", `- Pagamentos ativos: ${VAZIO}`, `- Mercados: ${VAZIO}`, "- Próximo passo: completar a Ficha da loja", "",
     "## Trilha", "", "| Etapa | Nome | Situação | Desde |", "|---|---|---|---|", ...trilha, "",

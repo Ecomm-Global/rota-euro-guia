@@ -47,8 +47,8 @@ Todos os valores. E a decisão de quando a Ficha está boa.
    | Bloco | Campos | Observação |
    |---|---|---|
    | O que a loja vende | Tipo de loja, Largura, Público | Tipo é uma das sete famílias: Moda, Casa, Beleza e bem-estar, Pets, Crianças, Presentes e datas, Variada. Largura: nichada (uma categoria só) ou big nicho (a família inteira); na Variada, "não se aplica". Se ele ainda não decidiu, é a etapa 0 da trilha: ofereça o modo guiado e deixe os campos como estão |
-   | Onde vende | País de venda, Idioma, Moeda | Um país por loja |
-   | Condições | Frete, Prazo de entrega, Devolução, Cupom de boas-vindas | Valem para a loja inteira e para as políticas. Se ele pedir uma sugestão, só sugira se houver a folha do país em `_sistema/base/paises/`, e diga que é sugestão; sem a folha, diga que não tem de onde tirar e que o valor pode vir depois |
+   | Onde vende | País de venda, Idioma, Moeda | Um país por loja. Idioma e Moeda são os do país de venda (o que o comprador lê e paga). O nome da loja e o idioma do painel da Shopify são escolha do cliente ao criar a loja, e não precisam bater com isso |
+   | Condições | Devolução, Cupom de boas-vindas | Valem para a loja inteira e para as políticas. **Frete e Prazo de entrega não se perguntam**: a Ficha já nasce com "Grátis" e "8 a 12 dias úteis", o padrão do produto para toda loja. Diga isso em uma linha ao mostrar a Ficha; só mude se o cliente pedir outro valor. Na devolução e no cupom, se ele pedir uma sugestão, só sugira se houver a folha do país em `_sistema/base/paises/`, e diga que é sugestão; sem a folha, diga que não tem de onde tirar e que o valor pode vir depois |
    | A loja na Shopify | Endereço .myshopify.com | Se a loja ainda não foi criada, o campo fica "(a preencher)" e isso vira o próximo passo |
    | Depois | Nome da loja, E-mail de atendimento, Domínio, Conta Google da loja, Dados da empresa, Tom dos textos | Podem ficar para depois. Pergunte uma vez se ele quer preencher algum agora |
 
@@ -56,7 +56,7 @@ Todos os valores. E a decisão de quando a Ficha está boa.
    node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" ficha --loja <subpasta> --campo "País de venda" --valor "<valor>" --campo "Idioma" --valor "<valor>"
    ```
 
-   O script recusa nome de campo errado e diz quais existem. "Cupom soma com desconto por quantidade" já nasce "não" e não se pergunta.
+   O script recusa nome de campo errado e diz quais existem. "Cupom soma com desconto por quantidade" já nasce "não" e não se pergunta. Frete e Prazo de entrega também já nascem preenchidos.
 
 3. Empresa: pergunte só se a abertura da empresa já está resolvida. Se não está, acrescente a pendência (ela não trava nada aqui):
 

@@ -9,6 +9,13 @@ export const CATALOGO = "rota-euro";
 export const ARQUIVO_REGRAS = join(".claude", "rules", "rota-euro.md");
 export const VAZIO = "(a preencher)";
 
+// Valores com que toda Ficha nasce (padrão do produto, D123). O cliente pode trocar depois.
+export const FICHA_PADRAO = {
+  "Frete": "Grátis",
+  "Prazo de entrega": "8 a 12 dias úteis",
+  "Cupom soma com desconto por quantidade": "não",
+};
+
 export const FICHA_CAMPOS = [
   "Endereço .myshopify.com", "Nome da loja", "Domínio", "E-mail de atendimento", "Tipo de loja", "Largura",
   "Público", "País de venda", "Idioma", "Moeda", "Frete", "Prazo de entrega", "Devolução", "Cupom de boas-vindas",
