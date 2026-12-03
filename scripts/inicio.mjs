@@ -1,0 +1,88 @@
+// Guia: gancho de início de conversa. Roda antes da primeira mensagem.
+// Entrega um resumo curto (bem abaixo de 10.000 caracteres): onde está o Guia, se a pasta está
+// preparada, e uma linha por loja. Se a base desta pasta está atrás do Guia instalado, grava de novo.
+// Nunca falha a conversa: qualquer erro vira uma linha de aviso.
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  ARQUIVO_REGRAS, acharLojas, compararVersao, ler, lerLoja, raizPlugin, registrarInstalacao, situarPasta, tabela, versaoPlugin,
+} from "./lib/comum.mjs";
+import { gravarBase, guardarRegras } from "./instalar.mjs";
+
+const LIMITE_LOJAS = 12;
+const linhas = [];
+
+try {
+  let entrada = {};
+  try {
+    entrada = JSON.parse(readFileSync(0, "utf8") || "{}");
+  } catch {
+    /* sem entrada: segue com a pasta atual */
+  }
+  const pasta = entrada.cwd || process.cwd();
+  const raiz = raizPlugin();
+  const versao = versaoPlugin(raiz);
+  const onde = situarPasta(pasta);
+
+  linhas.push(`[Ecomm Global - Rota Euro] Guia ${versao} instalado.`);
+  linhas.push(`Pasta do Guia: ${raiz} (os scripts ficam em ${join(raiz, "scripts")}).`);
+
+  if (onde.tipo === "fora") {
+    linhas.push("Esta pasta não é uma pasta das lojas preparada. Se o cliente quer usar esta pasta para as lojas dele, a skill guia:instalar prepara. Se a conversa é sobre outro assunto, ignore este aviso.");
+  } else {
+    const pl = onde.pastaLojas;
+    if (onde.tipo === "subpasta") {
+      linhas.push(`ATENÇÃO: a conversa abriu numa subpasta. A pasta das lojas é ${pl}. Diga ao cliente para abrir o Claude nela; daqui a base e as outras lojas não são alcançadas.`);
+    } else {
+      linhas.push(`Pasta das lojas: ${pl}.`);
+    }
+
+    const marca = join(pl, "_sistema", "versao-guia.txt");
+    const gravada = ler(marca).trim();
+    const faltaRegras = !existsSync(join(pl, ARQUIVO_REGRAS));
+    const faltaBase = !existsSync(join(pl, "_sistema", "base", "regras.md"));
+    const cmp = compararVersao(gravada, versao);
+    if (cmp < 0 || faltaRegras || faltaBase) {
+      try {
+        gravarBase(pl);
+        guardarRegras(pl, versao);
+        const motivo = cmp < 0 ? `de ${gravada || "(sem versão)"} para ${versao}` : faltaRegras ? "o arquivo de regras faltava" : "a base faltava";
+        registrarInstalacao(pl, "Base e regras gravadas de novo pelo início da conversa", "ok", motivo);
+        linhas.push(`Base e regras desta pasta gravadas de novo (${motivo}).${faltaRegras ? " As regras valem a partir da próxima conversa." : ""}`);
+      } catch (e) {
+        linhas.push(`AVISO: a base desta pasta está ${cmp < 0 ? "atrás do Guia instalado" : "incompleta"} e não consegui gravar de novo (${e.message}). Use a skill guia:atualizar.`);
+      }
+    } else if (cmp > 0) {
+      linhas.push(`AVISO: a base desta pasta (${gravada}) é mais nova que o Guia deste computador (${versao}). Este computador precisa da atualização: skill guia:atualizar.`);
+    } else {
+      linhas.push(`Base e regras em dia (${versao}).`);
+    }
+
+    const instalacao = tabela(ler(join(pl, "_sistema", "registro", "instalacao.md")));
+    const ultimo = new Map();
+    for (const l of instalacao) ultimo.set(l["Passo"], l);
+    const falhas = [...ultimo.values()].filter((l) => l["Resultado"] === "falhou");
+    if (falhas.length) linhas.push(`A instalação tem ${falhas.length} passo(s) que falharam: ${falhas.map((l) => l["Passo"]).join("; ").slice(0, 300)}. A skill guia:instalar retoma de onde parou.`);
+
+    const lojas = acharLojas(pl).map(lerLoja).filter(Boolean);
+    if (!lojas.length) {
+      linhas.push("Lojas: nenhuma ainda. A skill guia:ficha-da-loja cria a primeira.");
+    } else {
+      linhas.push(`Lojas (${lojas.length}):`);
+      for (const j of lojas.slice(0, LIMITE_LOJAS)) {
+        const e = j.etapaAtual;
+        const etapa = e ? `etapa ${e.n} ${e.nome}, ${e.situacao}` : "todas as etapas prontas";
+        const pend = `${j.aFazer.length} pendência(s) a fazer, ${j.esperaCliente.length} espera(m) o cliente`;
+        const ficha = j.faltaMinima.length ? " · Ficha mínima incompleta" : "";
+        const prox = j.estado.proximo ? ` · próximo: ${j.estado.proximo.slice(0, 140)}` : "";
+        linhas.push(`- ${j.slug} (${j.nome.slice(0, 60)}): ${etapa} · ${pend}${ficha}${prox}`);
+      }
+      if (lojas.length > LIMITE_LOJAS) linhas.push(`- e mais ${lojas.length - LIMITE_LOJAS} loja(s).`);
+      linhas.push("Quadro completo de uma loja: skill guia:situacao. Sem a Ficha mínima, nada é feito na loja.");
+    }
+  }
+} catch (e) {
+  linhas.push(`[Ecomm Global - Rota Euro] O resumo de início do Guia não pôde ser montado (${e.message}). As skills continuam funcionando.`);
+}
+
+process.stdout.write(linhas.join("\n").slice(0, 6000) + "\n");

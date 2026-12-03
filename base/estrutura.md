@@ -1,0 +1,204 @@
+# Estrutura da pasta das lojas
+
+Onde cada coisa fica, quem grava e em que formato. Os scripts do Guia leem estes formatos ao pé da letra: nomes de seção, nomes de coluna e valores de situação não mudam.
+
+## 1. A pasta das lojas
+
+Uma pasta só, escolhida pelo cliente na instalação. A conversa abre sempre nela.
+
+```
+<pasta das lojas>/
+├── CLAUDE.md                     do cliente: regras da operação dele (opcional; o produto não mexe)
+├── .claude/rules/rota-euro.md    regras do produto (gravado pela instalação, regravado na atualização)
+├── .gitignore                    mídia, segredos e arquivos gerados ficam fora do git
+├── candidatos.md                 produtos analisados antes de existir loja
+├── _sistema/                     do produto; ninguém edita
+│   ├── base/                     regras.md, estrutura.md, trilha.md; padroes/, paises/ e aplicativos.md só com módulo
+│   ├── registro/instalacao.md    o que a instalação fez, passo a passo
+│   ├── registro/uso.md           uma linha por skill terminada
+│   ├── versao-guia.txt        versão do Guia que gravou a base
+│   └── versao-base.txt           versão da base reservada, quando existe
+└── <loja>/                       uma subpasta por loja
+```
+
+O nome da subpasta da loja é curto, em minúsculas, com letras, números e hífen (exemplo: `casa-norte`). Ele não precisa ser o nome da loja; o nome fica na Ficha.
+
+## 2. A pasta de uma loja
+
+```
+<loja>/
+├── loja.md               arquivo de estado: Ficha, estado atual, trilha, pendências (modelo na seção 3)
+├── historico.md          uma linha datada por etapa concluída, a mais recente embaixo
+├── painel.html           página que o cliente abre; gerada pelo Guia a partir do loja.md
+├── produtos/<handle>/    uma pasta por produto; oferta.md é a ficha de oferta
+├── marketing/            estratégia, público, produtos foco, campanhas, aprendizados, resumos/
+├── atendimento/          regras, modelos de resposta e registro de casos (sem dados pessoais)
+├── criativos/            uma pasta por campanha
+├── dados/                dados brutos: produtos/, lancamento/, fornecedor/, painel/
+├── assets/               medidas, referências do fornecedor, imagens (mídia fora do git)
+└── tema/                 cópia do repositório do tema (fora do git da pasta das lojas)
+```
+
+| O quê | Quem cria | Quando |
+|---|---|---|
+| `loja.md`, `historico.md`, `painel.html` | Guia | Ao criar a Ficha da loja |
+| `produtos/` | Módulo Produtos | No primeiro cadastro |
+| `tema/`, `dados/lancamento/` | Módulo Loja | Na montagem e na conferência de lançamento |
+| `atendimento/`, `dados/fornecedor/` | Módulo Operação | Ao configurar atendimento ou fornecedor |
+| `criativos/` | Módulo Criativos | Na primeira campanha |
+| `marketing/`, `dados/painel/` | Módulo Tráfego | No primeiro plano |
+
+Cada módulo cria o mínimo que falta quando é usado sozinho e traz o modelo dos arquivos dele. Sem o módulo, a pasta não existe e isso é normal.
+
+Fora do git, sempre: imagens, vídeos, áudio, arquivos compactados, `.env`, `tema/`, `painel.html` e a pasta `_sistema/` inteira (a base é regravada pelo produto e o registro não sai do computador).
+
+## 3. `loja.md`
+
+Lido no início de toda conversa pelo script do Guia: só o presente, curto. O que é datado vai para `historico.md`. As seções têm estes nomes, nesta ordem. Campo sem valor fica com `(a preencher)`; nunca com um valor inventado.
+
+```markdown
+# <nome da loja, ou um nome provisório>
+
+## Ficha
+
+| Campo | Valor |
+|---|---|
+| Endereço .myshopify.com | (a preencher) |
+| Nome da loja | (a preencher) |
+| Domínio | (a preencher) |
+| E-mail de atendimento | (a preencher) |
+| Tipo de loja | (a preencher) |
+| Largura | (a preencher) |
+| Público | (a preencher) |
+| País de venda | (a preencher) |
+| Idioma | (a preencher) |
+| Moeda | (a preencher) |
+| Frete | (a preencher) |
+| Prazo de entrega | (a preencher) |
+| Devolução | (a preencher) |
+| Cupom de boas-vindas | (a preencher) |
+| Cupom soma com desconto por quantidade | não |
+| Conta Google da loja | (a preencher) |
+| Limite de reembolso do atendimento | (a preencher) |
+| Dados da empresa | (a preencher) |
+| Tom dos textos | (a preencher) |
+| Identidade visual | (a preencher) |
+| Rastreamento | (a preencher) |
+| Onde fica o DNS | (a preencher) |
+
+## Estado atual
+
+Atualizado em AAAA-MM-DD.
+
+- Loja: ainda não criada
+- Pagamentos ativos: (a preencher)
+- Mercados: (a preencher)
+- Próximo passo: <uma frase>
+
+## Trilha
+
+| Etapa | Nome | Situação | Desde |
+|---|---|---|---|
+| 0 | Tipo de loja e primeiro produto | não começou | |
+| 1 | Fundação | pronta | AAAA-MM-DD |
+| 2 | Ficha da loja | em andamento | AAAA-MM-DD |
+| 3 | Loja montada | não começou | |
+| 4 | Produtos | não começou | |
+| 5 | Prova social e ofertas | não começou | |
+| 6 | Lançamento | não começou | |
+| 7 | Fornecedor | não começou | |
+| 8 | Medição | não começou | |
+| 9 | Primeira campanha | não começou | |
+| 10 | Operação | não começou | |
+
+## Pendências
+
+| Item | Etapa | Situação | Espera quem |
+|---|---|---|---|
+| <o que falta, em uma frase> | 2 | a fazer | cliente |
+
+## Produtos
+
+| Nome | Handle | Preço | Coleção | Fornecedor |
+|---|---|---|---|---|
+
+## Tema
+
+(a preencher pelo módulo Loja: repositório, tema ao vivo, tema de prévia, link de prévia)
+
+## Marketing e anúncios
+
+(a preencher: gerenciador de negócios, conta de anúncio, pixel, Google Ads, Merchant Center)
+
+## Ferramentas e acessos
+
+(o que já está autorizado e por qual comando)
+
+## Logins e contas
+
+(qual login usar em cada serviço; nunca a senha)
+```
+
+### Valores fixos
+
+| Onde | Valores aceitos |
+|---|---|
+| Ficha, "Tipo de loja" | Moda, Casa, Beleza e bem-estar, Pets, Crianças, Presentes e datas, Variada |
+| Ficha, "Largura" | nichada (uma categoria só), big nicho (a família inteira); na família Variada, fica "não se aplica" |
+| Estado atual, "Loja" | ainda não criada, com senha, aberta |
+| Trilha, "Situação" | não começou, em andamento, pronta, pulada |
+| Pendências, "Situação" | a fazer, feito, decidido |
+| Pendências, "Espera quem" | cliente, agente |
+
+### Como ler
+
+- **Ficha mínima**, a que destrava o trabalho na loja: endereço .myshopify.com, tipo de loja, largura, público, país de venda, idioma, frete, prazo de entrega, devolução e cupom de boas-vindas. Nome da loja e e-mail de atendimento podem vir depois; até lá, nenhum texto que dependa deles.
+- **Etapa atual**: a primeira da Trilha que não está pronta nem pulada, a partir da etapa 1. A etapa 0 não trava as seguintes.
+- **Pendências** ficam em ordem de prioridade. Item "feito" ou "decidido" sai da tabela na faxina (skill organizar) e vai inteiro para o `historico.md`.
+- O valor dos campos de frete, prazo, devolução e cupom vale para a loja inteira e para as políticas.
+
+## 4. `historico.md`
+
+```markdown
+# Histórico: <loja>
+
+- AAAA-MM-DD: <skill ou etapa>: <o que foi feito, ids criados, onde ficou gravado>. Próximo: <se houver>.
+```
+
+Mais recente embaixo. Nada é apagado daqui.
+
+## 5. `candidatos.md`
+
+Na raiz da pasta das lojas. Guarda produtos analisados antes de existir loja.
+
+```markdown
+# Candidatos
+
+| Produto | Link | País | Tipo de loja | Analisado em | Folha | Decisão |
+|---|---|---|---|---|---|---|
+```
+
+## 6. Registro
+
+Fica em `_sistema/registro/` e só sai do computador se o cliente mandar. Sem segredos e sem dados de clientes da loja. As skills gravam pelo script do Guia, que tira do texto o que parecer token ou e-mail.
+
+`instalacao.md`: uma linha por passo da instalação.
+
+```markdown
+| Quando | Passo | Resultado | Detalhe |
+|---|---|---|---|
+| AAAA-MM-DD HH:MM | <passo> | ok, falhou, adiado ou pulado | <a mensagem de erro exata, quando falhou> |
+```
+
+`uso.md`: uma linha por skill terminada.
+
+```markdown
+| Quando | Skill | Loja | Pedido | O que fez | Sim do cliente | Erro | Próximo passo |
+|---|---|---|---|---|---|---|---|
+```
+
+Como gravar uma linha de uso, de qualquer skill (o início da conversa informa a pasta do Guia):
+
+```
+node "<pasta do Guia>/scripts/registro.mjs" uso --skill <nome> --loja <subpasta ou -> --pedido "<o que foi pedido>" --fez "<o que foi feito>" --sim "<onde pediu o sim, ou ->" --erro "<mensagem exata, ou ->" --proximo "<próximo passo>"
+```

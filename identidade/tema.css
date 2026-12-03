@@ -1,0 +1,124 @@
+/* Ecomm Global - Rota Euro: cores e letras.
+   ÚNICO lugar onde uma cor ou uma letra é escrita. O painel da loja, os manuais e
+   qualquer outra página usam só os nomes definidos aqui (molde.css não tem cor).
+   Valores da prancha E de identidade/opcoes.html (D89): escuro por padrão, claro para ler e imprimir,
+   amarelo aceso, uma cor por módulo (o amarelo é do Guia), cantos curtos.
+   Para ajustar o amarelo ou a cor de um módulo: mude o valor nas duas listas
+   (escuro e claro) e rode `node ferramentas/montar.mjs`. */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  /* Letras: logotipo, títulos, texto corrido e letra de máquina (rótulos, números, o que se copia) */
+  --letra-logo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --letra-titulo: "Barlow Semi Condensed", "Barlow", "Arial Narrow", sans-serif;
+  --letra-texto: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --letra-maquina: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --peso-titulo: 600;
+
+  /* Cantos curtos */
+  --canto: 8px;
+  --canto-pequeno: 6px;
+  --canto-minimo: 3px;
+
+  /* Escuro (padrão) */
+  --e-fundo: #111215;
+  --e-cartao: #191b1f;
+  --e-relevo: #24262b;
+  --e-linha: #34373d;
+  --e-texto: #f4f3ee;
+  --e-apagado: #a0a29b;
+  --e-amarelo: #ffd200;
+  --e-sobre-amarelo: #14140f;
+  --e-destaque: #ffd200;
+  --e-guia: #ffd200;
+  --e-loja: #ff7d6b;
+  --e-produtos: #5aa9ff;
+  --e-operacao: #2fd3bd;
+  --e-criativos: #f07fd0;
+  --e-trafego: #86e04e;
+  --e-minerador: #a58bff;
+
+  /* Claro (texto longo e impressão). O amarelo só entra como fundo, com letra preta por cima;
+     números e rótulos ficam em preto. */
+  --c-fundo: #f4f4f0;
+  --c-cartao: #ffffff;
+  --c-relevo: #ecece6;
+  --c-linha: #d9d9d0;
+  --c-texto: #14140f;
+  --c-apagado: #62625a;
+  --c-amarelo: #ffd200;
+  --c-sobre-amarelo: #14140f;
+  --c-destaque: #14140f;
+  --c-guia: #e6b800;
+  --c-loja: #e2513d;
+  --c-produtos: #2f7fe0;
+  --c-operacao: #12a08d;
+  --c-criativos: #cf4fae;
+  --c-trafego: #55a81f;
+  --c-minerador: #7257e0;
+}
+
+/* Daqui para baixo não há valor de cor: só a escolha entre escuro e claro. */
+
+:root {
+  color-scheme: dark;
+  --fundo: var(--e-fundo);
+  --cartao: var(--e-cartao);
+  --relevo: var(--e-relevo);
+  --linha: var(--e-linha);
+  --texto: var(--e-texto);
+  --apagado: var(--e-apagado);
+  --amarelo: var(--e-amarelo);
+  --sobre-amarelo: var(--e-sobre-amarelo);
+  --destaque: var(--e-destaque);
+  --m-guia: var(--e-guia);
+  --m-loja: var(--e-loja);
+  --m-produtos: var(--e-produtos);
+  --m-operacao: var(--e-operacao);
+  --m-criativos: var(--e-criativos);
+  --m-trafego: var(--e-trafego);
+  --m-minerador: var(--e-minerador);
+}
+
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --fundo: var(--c-fundo);
+  --cartao: var(--c-cartao);
+  --relevo: var(--c-relevo);
+  --linha: var(--c-linha);
+  --texto: var(--c-texto);
+  --apagado: var(--c-apagado);
+  --amarelo: var(--c-amarelo);
+  --sobre-amarelo: var(--c-sobre-amarelo);
+  --destaque: var(--c-destaque);
+  --m-guia: var(--c-guia);
+  --m-loja: var(--c-loja);
+  --m-produtos: var(--c-produtos);
+  --m-operacao: var(--c-operacao);
+  --m-criativos: var(--c-criativos);
+  --m-trafego: var(--c-trafego);
+  --m-minerador: var(--c-minerador);
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --fundo: var(--c-cartao);
+    --cartao: var(--c-cartao);
+    --relevo: var(--c-relevo);
+    --linha: var(--c-linha);
+    --texto: var(--c-texto);
+    --apagado: var(--c-apagado);
+    --amarelo: var(--c-amarelo);
+    --sobre-amarelo: var(--c-sobre-amarelo);
+    --destaque: var(--c-destaque);
+    --m-guia: var(--c-guia);
+    --m-loja: var(--c-loja);
+    --m-produtos: var(--c-produtos);
+    --m-operacao: var(--c-operacao);
+    --m-criativos: var(--c-criativos);
+    --m-trafego: var(--c-trafego);
+    --m-minerador: var(--c-minerador);
+  }
+}

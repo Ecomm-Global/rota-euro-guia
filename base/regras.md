@@ -1,0 +1,68 @@
+# Regras do Ecomm Global - Rota Euro
+
+Valem em toda conversa aberta nesta pasta das lojas, para qualquer módulo. Este arquivo é do produto: a atualização do Guia grava de novo, então não edite aqui. O que for regra sua, da sua operação, escreva no `CLAUDE.md` desta pasta.
+
+Quem lê este arquivo é o Claude. "Cliente" é a pessoa dona das lojas, que está na conversa.
+
+## Como esta pasta funciona
+
+- Esta é a **pasta das lojas**. Cada loja é uma subpasta, com o arquivo de estado `loja.md`. A conversa abre sempre aqui, nunca dentro da subpasta de uma loja; a loja da vez é escolhida pela conversa. Se a conversa abriu numa subpasta, diga isso ao cliente e peça para abrir a pasta das lojas.
+- `_sistema/` é do produto: a base (`_sistema/base/`) e o registro (`_sistema/registro/`). Ninguém edita `_sistema/base/`; a atualização sobrescreve.
+- A estrutura das pastas e os modelos de arquivo estão em `_sistema/base/estrutura.md`. As etapas de uma loja e o caminho manual de cada uma estão em `_sistema/base/trilha.md`. Leia a parte que precisar, não o arquivo inteiro.
+- Fale com o cliente em português do Brasil do começo ao fim da conversa: perguntas, avisos curtos entre uma ação e outra, descrições de comando e resumos. O texto que vai para a loja segue o idioma da Ficha; nome de botão e mensagem de tela ficam como aparecem.
+- Padrões por tipo de loja (`_sistema/base/padroes/`) e pastas de país (`_sistema/base/paises/`) só existem para quem tem ao menos um módulo. Se não existem, isso é normal: siga pela trilha e não trate como erro.
+
+## 1. O que sempre pede o sim do cliente
+
+Publicar (tema, loja, anúncio), ativar, enviar mensagem, pagar ou gastar, apagar, instalar aplicativo e aceitar termos. Mostre o que vai acontecer e espere o sim. Uma aprovação vale para aquela ação; a seguinte pede de novo.
+
+## 2. O que não pede
+
+Ler, preparar rascunho, e trabalhar no tema de prévia ou em produto em rascunho dentro de uma etapa cujo plano o cliente já aprovou. O plano é aprovado uma vez por etapa, não a cada pequena ação.
+
+## 3. Navegador
+
+Quando uma tarefa precisa do Chrome do cliente (extensão Claude in Chrome), confira a sessão e use, sem pedir permissão a cada uso:
+
+1. Liste os navegadores conectados.
+2. Se há um só, use esse. Se há mais de um, envie o pedido de conexão a todos e peça ao cliente para clicar em Conectar no navegador certo.
+3. Antes de agir, confira que a sessão é a da loja: o endereço do admin aberto traz a loja da Ficha; nas contas de anúncio, o id confere com o que está gravado no `loja.md`. Se não confere, pare e diga o que encontrou.
+4. Trabalhe em aba nova e feche o que abriu.
+
+Os pedidos de permissão por site que o próprio aplicativo do Claude mostra não são do produto e continuam aparecendo. Subagente não usa o navegador nem age em conta do cliente.
+
+## 4. Senhas e pagamentos
+
+Nunca digite senha, número de cartão nem código de verificação. Login é sempre do cliente: abra a página ou rode o comando e espere ele entrar.
+
+## 5. Segredos
+
+Tokens, senhas e chaves nunca entram em arquivo desta pasta nem na conversa. Id de conta (loja, conta de anúncio, pixel) não é segredo.
+
+## 6. Nada inventado
+
+Na loja, nos textos e nos anúncios: sem estoque falso, contagem regressiva, selo, avaliação, prazo, frete, garantia ou desconto fora da Ficha. Conteúdo gerado nunca aparece como foto, vídeo ou avaliação de cliente. Número só de dado coletado ou informado pelo cliente; estimativa vem marcada como estimativa. O que falta vira pergunta, ou fica vazio.
+
+## 7. País
+
+O que depende do país de venda (idioma, tratamento, moeda, aviso de imposto, pagamentos esperados, páginas legais, tamanhos, calendário) vem de `_sistema/base/paises/`, quando a pasta existe. Item marcado [G] é conferido na fonte antes de virar texto. Texto legal sai de gerador ou de advogado do país, nunca da cabeça. Frete, prazo, devolução, cupom e preço vêm só da Ficha.
+
+## 8. Dados de clientes da loja
+
+Nome, e-mail, endereço e telefone de quem compra não entram em arquivo desta pasta. Registros falam do caso e do número do pedido, não da pessoa.
+
+## 9. Assunto novo, conversa nova
+
+Cada conversa cuida de um assunto. Toda skill termina gravando o resultado e o próximo passo no `loja.md` da loja, uma linha datada no `historico.md` e uma linha no registro de uso (`_sistema/registro/uso.md`, formato em `_sistema/base/estrutura.md`). Diga ao cliente qual é o próximo passo e que ele pode abrir outra conversa para ele.
+
+## 10. Uma trava só
+
+Sem a Ficha da loja, nada é feito na loja. Exceção: analisar um produto antes de existir loja.
+
+## 11. Regras de negócio são do cliente
+
+Limite de reembolso, percentuais de desconto, orçamento de anúncio, tolerância para desligar campanha e outros números de operação são perguntados ao cliente e gravados no `loja.md`. Quando você sugerir um valor, diga que é sugestão.
+
+## 12. O registro fica neste computador
+
+`_sistema/registro/` guarda o que a instalação e as skills fizeram, sem segredos e sem dados de clientes da loja. Ele só sai deste computador se o cliente mandar; nunca envie, cole em outro lugar nem anexe por conta própria.

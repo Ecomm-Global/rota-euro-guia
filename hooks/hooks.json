@@ -1,0 +1,21 @@
+{
+  "description": "Guia: resumo curto no início de cada conversa, e os scripts do próprio Guia rodam sem pedir permissão a cada vez (o que cria repositório ou atualiza o produto continua pedindo).",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/inicio.mjs"], "timeout": 20 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Skill",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/permitir.mjs"], "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

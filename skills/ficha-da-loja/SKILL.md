@@ -1,0 +1,112 @@
+---
+name: ficha-da-loja
+description: Cria a pasta de uma loja e a Ficha dela (tipo de loja, país, idioma, frete, prazo, devolução, cupom e demais dados), ou completa e corrige uma Ficha que já existe. Use para "crie a ficha da minha loja", "loja nova", "complete a ficha", "mude o frete na ficha", "qual é a ficha da loja".
+allowed-tools: Bash(node *)
+---
+
+# Ficha da loja
+
+A Ficha é a fonte dos valores da loja: tudo o que os módulos escrevem na loja, nas políticas e nos anúncios sai dela. Sem a Ficha mínima, nada é feito na loja. É a etapa 2 da trilha.
+
+Os valores são do cliente. Você pergunta e grava; nunca preenche um campo com um valor que ele não deu, e nunca apresenta um valor como "o normal" sem ter de onde tirar.
+
+> Comandos: rode cada script como está escrito aqui, com o caminho completo. **Nunca guarde o caminho numa variável** (`M=...`): o aplicativo recusa o comando. Escritos assim, os scripts do Guia rodam sem pedir permissão ao cliente a cada vez.
+
+## O que lê
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/scripts/coleta.mjs"
+```
+
+A coleta diz se a pasta está preparada, quais lojas existem e o que falta em cada Ficha. Se a pasta não está preparada, pare e indique a skill `instalar`.
+
+Se existir `_sistema/base/paises/<país>/`, leia dali o que o país costuma pedir (moeda, idioma, tratamento) para fazer perguntas melhores. Se não existir, siga sem: é o normal para quem não tem módulo.
+
+## O que grava
+
+- A subpasta da loja, com `loja.md` e `historico.md`.
+- Os campos da Ficha, a situação da etapa 2 e as pendências, sempre pelo script (ele mantém o formato que os outros scripts leem).
+- `painel.html` da loja: o script atualiza o painel a cada gravação.
+
+## O que fica com o cliente
+
+Todos os valores. E a decisão de quando a Ficha está boa.
+
+## Como trabalha
+
+### Loja nova
+
+1. Combine o **nome da subpasta**: curto, em minúsculas, com letras, números e hífen. Não precisa ser o nome da loja. Se ele ainda não tem nome para a loja, use um provisório: ele serve só de título do arquivo. O campo "Nome da loja" da Ficha só recebe o nome definitivo, e até lá aparece como "(a preencher)".
+
+   ```
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" criar --loja <subpasta> --nome "<nome ou nome provisório>"
+   ```
+
+2. Pergunte em **blocos pequenos**, na ordem abaixo, e grave cada bloco ao receber a resposta. Não mostre um formulário com tudo de uma vez.
+
+   | Bloco | Campos | Observação |
+   |---|---|---|
+   | O que a loja vende | Tipo de loja, Largura, Público | Tipo é uma das sete famílias: Moda, Casa, Beleza e bem-estar, Pets, Crianças, Presentes e datas, Variada. Largura: nichada (uma categoria só) ou big nicho (a família inteira); na Variada, "não se aplica". Se ele ainda não decidiu, é a etapa 0 da trilha: ofereça o modo guiado e deixe os campos como estão |
+   | Onde vende | País de venda, Idioma, Moeda | Um país por loja |
+   | Condições | Frete, Prazo de entrega, Devolução, Cupom de boas-vindas | Valem para a loja inteira e para as políticas. Se ele pedir uma sugestão, só sugira se houver a folha do país em `_sistema/base/paises/`, e diga que é sugestão; sem a folha, diga que não tem de onde tirar e que o valor pode vir depois |
+   | A loja na Shopify | Endereço .myshopify.com | Se a loja ainda não foi criada, o campo fica "(a preencher)" e isso vira o próximo passo |
+   | Depois | Nome da loja, E-mail de atendimento, Domínio, Conta Google da loja, Dados da empresa, Tom dos textos | Podem ficar para depois. Pergunte uma vez se ele quer preencher algum agora |
+
+   ```
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" ficha --loja <subpasta> --campo "País de venda" --valor "<valor>" --campo "Idioma" --valor "<valor>"
+   ```
+
+   O script recusa nome de campo errado e diz quais existem. "Cupom soma com desconto por quantidade" já nasce "não" e não se pergunta.
+
+3. Empresa: pergunte só se a abertura da empresa já está resolvida. Se não está, acrescente a pendência (ela não trava nada aqui):
+
+   ```
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" pendencia --loja <subpasta> --item "Resolver a abertura da empresa" --etapa 1 --espera cliente
+   ```
+
+4. Mostre a Ficha de volta, em tabela, com o que ficou "(a preencher)" separado em duas listas: o que falta para destravar a loja (Ficha mínima) e o que pode vir depois. Peça para ele conferir.
+
+5. Grave o próximo passo e abra o painel (ele já está atualizado; o comando só abre no navegador):
+
+   ```
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" proximo --loja <subpasta> --texto "<o próximo passo, em uma frase>"
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/painel.mjs" --loja <subpasta> --abrir
+   ```
+
+### Completar ou corrigir
+
+Rode a coleta com `--loja <subpasta>`, mostre o que falta e pergunte só isso. Para corrigir um valor, repita o valor antigo e o novo antes de gravar. Se o valor corrigido é frete, prazo, devolução ou cupom e a loja já está montada, avise que a loja e as políticas precisam acompanhar e deixe isso como pendência do agente.
+
+### Ao terminar
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" historico --loja <subpasta> --skill ficha-da-loja --texto "<o que foi preenchido ou corrigido>. Próximo: <próximo passo>."
+node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill ficha-da-loja --loja <subpasta> --pedido "<o que ele pediu>" --fez "<campos gravados; o que ficou a preencher>" --sim "-" --erro "<mensagem exata, ou ->" --proximo "<próximo passo>"
+node "${CLAUDE_PLUGIN_ROOT}/scripts/github.mjs" guardar --mensagem "Ficha da loja <subpasta>"
+```
+
+No registro de uso vão os nomes dos campos, não os valores.
+
+## Modos
+
+| O cliente diz | Modo |
+|---|---|
+| "crie a ficha", "loja nova" | Loja nova |
+| "complete a ficha", "o que falta na ficha" | Completar |
+| "mude o frete", "o cupom agora é outro" | Corrigir |
+| "mostre a ficha" | Só ler e mostrar |
+
+## O que não faz
+
+- Não inventa nem completa valor por conta própria, nem com "exemplo".
+- Não cria a loja na Shopify, não compra domínio e não cria conta.
+- Não escreve texto da loja nem política.
+- Não guarda senha, token ou dado de cliente da loja.
+
+## Próximo passo
+
+Com a Ficha mínima completa: a etapa 3, loja montada (módulo Loja, ou o caminho manual pelo modo guiado). Com a Ficha incompleta: o que falta, começando pelo endereço .myshopify.com. Para ver onde a loja está: skill `situacao`.
+
+## Erros já corrigidos
+
+Nenhum registrado nesta versão.

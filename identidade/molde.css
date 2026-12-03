@@ -1,0 +1,154 @@
+/* Ecomm Global - Rota Euro: molde das páginas (painel da loja e manuais), na direção E (D89):
+   logotipo em bloco, rótulos em letra de máquina, painel em formato de quadro de partidas, cantos curtos.
+   Aqui não há cor nem nome de letra: tudo vem das variáveis de tema.css. */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--letra-texto);
+  font-size: 16px;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration-color: var(--destaque); text-underline-offset: 3px; }
+a:hover { color: var(--destaque); }
+h1, h2, h3 { font-family: var(--letra-titulo); font-weight: var(--peso-titulo); line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+code, kbd { font-family: var(--letra-maquina); font-size: .84em; background: var(--relevo); border-radius: var(--canto-minimo); padding: 1px 6px; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+.pagina { max-width: 860px; margin: 0 auto; padding: 28px 16px 72px; display: flex; flex-direction: column; gap: 26px; }
+.pagina.larga { max-width: 1040px; }
+
+/* Topo: logotipo em bloco e botão de tema */
+.topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.marca { display: inline-flex; flex-direction: column; gap: 5px; text-decoration: none; background: var(--amarelo); color: var(--sobre-amarelo); border-radius: var(--canto-pequeno); padding: 12px 16px 10px; }
+.marca:hover { color: var(--sobre-amarelo); }
+.marca b { font-family: var(--letra-logo); font-weight: 700; font-size: 1.7rem; line-height: .95; text-transform: uppercase; letter-spacing: .01em; }
+.rota { font-family: var(--letra-maquina); font-size: .68rem; font-weight: 600; text-transform: uppercase; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.rota::after { content: ""; flex: 1 1 24px; min-width: 24px; height: 2px; background: currentColor; }
+.rota i { font-style: normal; order: 2; }
+.botao { font-family: var(--letra-maquina); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--texto); background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--canto-minimo); padding: 8px 12px; cursor: pointer; }
+.botao:hover { border-color: var(--destaque); }
+
+/* Cabeçalho da página */
+.cabeca { display: flex; flex-direction: column; gap: 10px; }
+.cabeca .resumo { color: var(--apagado); font-size: 1.05rem; max-width: 62ch; }
+.miudo { color: var(--apagado); font-size: .84rem; }
+
+/* Rótulo: letra de máquina, maiúsculas */
+.rotulo { font-family: var(--letra-maquina); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--apagado); font-weight: 600; }
+
+/* Etiqueta de módulo: um quadradinho com a cor do módulo e o nome */
+.etq { display: inline-flex; align-items: center; gap: 7px; font-family: var(--letra-maquina); font-size: .72rem; font-weight: 600; text-transform: uppercase; }
+.etq i { width: 8px; height: 8px; border-radius: 2px; flex: none; background: var(--mod, var(--apagado)); }
+.mod-guia { --mod: var(--m-guia); }
+.mod-loja { --mod: var(--m-loja); }
+.mod-produtos { --mod: var(--m-produtos); }
+.mod-operacao { --mod: var(--m-operacao); }
+.mod-criativos { --mod: var(--m-criativos); }
+.mod-trafego { --mod: var(--m-trafego); }
+.mod-minerador { --mod: var(--m-minerador); }
+
+/* Cartão */
+.peca { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--canto); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+a.peca { text-decoration: none; }
+a.peca:hover { border-color: var(--destaque); color: inherit; }
+.peca > h2 + p, .peca > h3 + p { margin-top: -4px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+/* Quadro de partidas: a linha de cima do cartão da trilha */
+.ptopo { display: flex; justify-content: space-between; gap: 12px; font-family: var(--letra-maquina); font-size: .78rem; font-weight: 600; text-transform: uppercase; color: var(--destaque); }
+
+/* Barra da trilha: um segmento por etapa */
+.trilha { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.trilha span { height: 8px; border-radius: 2px; background: var(--relevo); box-shadow: inset 0 0 0 1px var(--linha); }
+.trilha .ok { background: var(--texto); box-shadow: none; }
+.trilha .at { background: var(--amarelo); box-shadow: none; }
+.trilha .pulada { background: var(--apagado); box-shadow: none; opacity: .5; }
+
+/* Lista de etapas, como um quadro de partidas: número, etapa, situação */
+.etapas { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; gap: 9px 10px; align-items: center; font-family: var(--letra-maquina); font-size: .84rem; }
+.etapas .n { font-weight: 600; color: var(--destaque); }
+.etapas .nome { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; }
+.etapas .nome small { font-size: .66rem; color: var(--apagado); }
+.etapas .s { text-transform: uppercase; font-size: .7rem; font-weight: 600; color: var(--apagado); white-space: nowrap; }
+.etapas .agora { background: var(--amarelo); color: var(--sobre-amarelo); border-radius: var(--canto-minimo); padding: 1px 7px; }
+.etapas .ap { color: var(--apagado); }
+
+/* Listas simples dentro de cartão */
+.lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.lista li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: 4px 8px; align-items: baseline; }
+.lista li > b:first-child { font-family: var(--letra-maquina); font-size: .82rem; color: var(--destaque); }
+nav.lista { gap: 12px; }
+.vazio { color: var(--apagado); font-size: .94rem; }
+
+/* Tabela */
+.tabela { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.tabela th, .tabela td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--linha); }
+.tabela th { font-family: var(--letra-maquina); font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; color: var(--apagado); font-weight: 600; }
+.rolagem { overflow-x: auto; }
+
+/* Manual: texto corrido */
+.texto { display: flex; flex-direction: column; gap: 12px; }
+.texto ul, .texto ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.texto figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.texto figcaption { color: var(--apagado); font-size: .84rem; }
+.texto img { max-width: 100%; height: auto; border-radius: var(--canto-pequeno); border: 1px solid var(--linha); }
+
+/* Manual: passo numerado, com a faixa amarela em cima */
+.passo { background: var(--cartao); border: 1px solid var(--linha); border-top: 3px solid var(--amarelo); border-radius: var(--canto); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.passo-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.passo-topo h2 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 1.3rem; }
+.passo-topo h2 .n { font-family: var(--letra-maquina); font-size: .7rem; font-weight: 600; text-transform: uppercase; background: var(--amarelo); color: var(--sobre-amarelo); border-radius: var(--canto-minimo); padding: 2px 6px; flex: none; }
+.feito { display: inline-flex; align-items: center; gap: 6px; font-family: var(--letra-maquina); font-size: .72rem; font-weight: 600; text-transform: uppercase; color: var(--apagado); white-space: nowrap; cursor: pointer; }
+.feito input { width: 18px; height: 18px; accent-color: var(--amarelo); }
+.passo.pronto { border-top-color: var(--apagado); }
+.passo.pronto .passo-topo h2 { color: var(--apagado); }
+.certo { font-weight: 600; border-top: 1px solid var(--linha); padding-top: 10px; }
+
+/* Bloco de copiar: comando ou frase para dizer ao Claude */
+.copia { position: relative; background: var(--relevo); border: 1px solid var(--linha); border-radius: var(--canto-pequeno); padding: 10px 88px 10px 12px; font-family: var(--letra-maquina); font-size: .82rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copia .alvo::before { content: "› "; color: var(--destaque); font-weight: 600; }
+.copia button { position: absolute; top: 8px; right: 8px; font-family: var(--letra-maquina); font-size: .68rem; font-weight: 600; text-transform: uppercase; color: var(--sobre-amarelo); background: var(--amarelo); border: 0; border-radius: var(--canto-minimo); padding: 4px 9px; cursor: pointer; }
+.copia .tipo { display: block; font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; color: var(--apagado); font-weight: 600; margin-bottom: 4px; }
+
+/* Aviso */
+.aviso { border-left: 3px solid var(--amarelo); background: var(--relevo); border-radius: 0 var(--canto-pequeno) var(--canto-pequeno) 0; padding: 10px 14px; font-size: .95rem; }
+
+/* Progresso do manual */
+.progresso { display: flex; align-items: center; gap: 12px; font-family: var(--letra-maquina); font-size: .74rem; text-transform: uppercase; color: var(--apagado); font-weight: 600; }
+.progresso .barra { flex: 1; height: 8px; border-radius: 2px; background: var(--relevo); box-shadow: inset 0 0 0 1px var(--linha); overflow: hidden; }
+.progresso .barra i { display: block; height: 100%; width: 0; background: var(--amarelo); transition: width .2s; }
+
+/* Mensagens que podem aparecer */
+.mensagem { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--canto); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.mensagem h3 { font-family: var(--letra-maquina); font-weight: 600; font-size: .86rem; line-height: 1.45; overflow-wrap: anywhere; }
+
+/* Anterior e próximo */
+.vizinhos { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.vizinhos a { flex: 1 1 220px; text-decoration: none; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--canto); padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+.vizinhos a:hover { border-color: var(--destaque); color: inherit; }
+.vizinhos a.prox { text-align: right; }
+.vizinhos small { font-family: var(--letra-maquina); color: var(--apagado); font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; font-weight: 600; }
+.vizinhos b { font-family: var(--letra-titulo); font-weight: var(--peso-titulo); font-size: 1.1rem; }
+
+.rodape { color: var(--apagado); font-size: .82rem; border-top: 1px solid var(--linha); padding-top: 16px; }
+
+@media (max-width: 520px) {
+  .peca, .passo, .mensagem { padding: 14px; }
+  .passo-topo { flex-direction: column; }
+  .copia { padding-right: 12px; padding-top: 38px; }
+}
+
+@media print {
+  .botao, .copia button, .feito, .progresso, .vizinhos { display: none !important; }
+  .peca, .passo, .mensagem { break-inside: avoid; }
+  .copia { padding-right: 12px; }
+  .pagina { padding: 0; max-width: none; }
+}
