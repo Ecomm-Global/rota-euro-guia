@@ -121,11 +121,15 @@ Com o módulo Operação, a skill `cotacao-e-envios` lê os pedidos, monta a fic
 
 Rastreamento é o que faz a plataforma de anúncio saber qual anúncio gerou qual venda.
 
-1. Escolher, antes de tudo, o gerenciador de negócios que vai rodar os anúncios.
-2. Instalar os canais de venda da Meta e do Google na Shopify, ligados a essas contas, com o compartilhamento de dados no máximo.
-3. Usar UTMs em todo anúncio.
-4. Fazer uma compra de teste e conferir que ela aparece nas plataformas.
-5. Decidir o reforço: um rastreamento próprio, ou um serviço pago, ou ficar só na base. Gravar a escolha na Ficha.
+1. Escolher, antes de tudo, o gerenciador de negócios da Meta que vai rodar os anúncios: o da empresa, com os dados dela. Trocar depois dá trabalho.
+2. Ter as contas da loja e anotar o id de cada uma. Na Meta: uma conta de anúncio e um pixel por loja, a página criada pelo gerenciador, o Instagram da loja. No Google: uma conta do Google Ads por loja, o Google Analytics ligado a ela com três públicos de visita (a loja em 30 dias, a loja no prazo máximo, a página do produto em 30 dias) e o canal do YouTube da loja para os vídeos verticais. Criar conta e pôr forma de pagamento é do usuário.
+3. Instalar os canais de venda da Meta e do Google na Shopify, ligados a essas contas, com o compartilhamento de dados no máximo.
+4. Se a loja usa o Merchant Center, deixar o frete e o prazo de entrega iguais aos da Ficha.
+5. Usar UTMs em todo anúncio (`_sistema/base/anuncios.md`, quando a base reservada existe).
+6. Fazer uma compra de teste e conferir que ela aparece em cada plataforma. Se a loja oferece Shop Pay, fazer uma também por ele: o checkout dele abre em outro endereço e a compra pode não chegar ao pixel.
+7. Decidir o reforço: um rastreamento próprio, ou um serviço pago, ou ficar só na base. Gravar a escolha na Ficha.
+
+Com o módulo Tráfego, a skill `rastreamento` anota as contas, conduz a instalação dos dois aplicativos, guarda a conferência item por item, lê a origem dos pedidos e prepara o reforço escolhido: os arquivos do rastreamento próprio (que pede o DNS do domínio no Cloudflare) ou o passo a passo de um serviço pago. Instalar aplicativo, aceitar termos, fazer o pedido de teste e publicar continuam sendo do usuário.
 
 ### Etapa 9: Primeira campanha
 
@@ -133,14 +137,18 @@ Rastreamento é o que faz a plataforma de anúncio saber qual anúncio gerou qua
 2. Fazer a conta do produto: preço, custo, e quanto se pode gastar para vender uma unidade. O custo e as taxas são informados pelo usuário.
 3. Olhar os anúncios de quem vende o mesmo produto, para inspirar e nunca copiar.
 4. Produzir os criativos.
-5. Montar a campanha, com nomes e UTMs, e criar pausada.
+5. Montar a campanha, com nomes e UTMs, e criar pausada. A primeira é no Google; a Meta entra quando a oferta fecha sete dias no lucro.
 6. Ativar é do usuário, e o orçamento é ele quem define.
+
+Com o módulo Criativos, a skill `criativos` pesquisa os anúncios de quem vende o mesmo produto, monta a matriz de peças, produz e monta os formatos e escreve os textos. Com o módulo Tráfego, a skill `plano-de-campanha` confere se a loja está pronta, faz a conta do teste, escreve o plano com o endereço de cada anúncio, cria a campanha pausada com o sim do usuário e lê de volta o que ficou na conta. Ativar, pausar e mudar orçamento continuam sendo do usuário.
 
 ### Etapa 10: Operação
 
-1. Toda semana: comparar gasto e vendas com a semana anterior e decidir o que cortar, manter e aumentar. As mudanças nas campanhas são do usuário.
-2. Todo mês: rever metas, produtos em foco e o plano do mês seguinte.
+1. Toda semana: ler gasto e vendas de cada campanha em 3, 7, 14 e 30 dias, comparar o custo por pedido com o que o produto aguenta pagar e decidir o que cortar, manter e aumentar. As mudanças nas campanhas são do usuário.
+2. Todo mês: rever metas, produtos em foco e o plano do mês seguinte. A meta sai da conta do produto; a verba é do usuário.
 3. Todo dia com loja aberta: responder clientes e acompanhar envios.
+
+Com o módulo Tráfego, a skill `revisao-da-semana` lê as contas de anúncio e os pedidos da loja, calcula e entrega as sugestões pelas regras do método; a skill `plano-do-mes` junta produtos, testes, revisões e candidatos e propõe a meta e o que testar. Nenhuma das duas muda campanha: sugerem, e o usuário decide.
 
 O atendimento, sem o módulo:
 

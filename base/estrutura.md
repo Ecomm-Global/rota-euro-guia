@@ -37,7 +37,8 @@ O nome da subpasta da loja é curto, em minúsculas, com letras, números e híf
 ├── marketing/            estrategia.md (plano do mês), campanhas.md e campanhas/ (um plano por teste), resumos/ (uma revisão por semana)
 ├── atendimento/          regras, modelos de resposta e registro de casos (sem dados pessoais)
 ├── criativos/            pesquisa/<handle>.md (anúncios de quem vende o produto) e uma pasta por conjunto de peças
-├── dados/                dados brutos: loja/, produtos/, lancamento/, fornecedor/, painel/
+├── rastreamento/         só com o rastreamento próprio: o programa, o banco, o pixel e o passo a passo
+├── dados/                dados brutos: loja/, produtos/, lancamento/, fornecedor/, rastreamento/, painel/
 ├── assets/               medidas, referências do fornecedor, imagens (mídia fora do git)
 └── tema/                 cópia do repositório do tema (fora do git da pasta das lojas)
 ```
@@ -50,6 +51,7 @@ O nome da subpasta da loja é curto, em minúsculas, com letras, números e híf
 | `atendimento/`, `dados/fornecedor/` | Módulo Operação | Ao configurar atendimento ou fornecedor |
 | `criativos/` | Módulo Criativos | Na primeira campanha |
 | `marketing/`, `dados/painel/` | Módulo Tráfego | No primeiro plano |
+| `dados/rastreamento/`, `rastreamento/` | Módulo Tráfego | Ao ligar a medição; `rastreamento/` só se o usuário escolhe o rastreamento próprio |
 
 Um conjunto de peças e o plano da campanha que o usa levam o mesmo nome, o código do teste (`<produto>-<canal>-<AAAAMMDD>`): `criativos/<código>/` traz `briefing.md`, `matriz.md`, `textos.md`, `rascunhos/`, `finais/` e `LEIAME.md`; o plano fica em `marketing/campanhas/<código>.md`. Nomes, UTMs e formatos estão em `_sistema/base/anuncios.md`.
 
@@ -254,3 +256,21 @@ O custo real entra também na ficha de oferta do produto (`produtos/<handle>/ofe
 | Data | Pedido | Situação | Produto | O que foi feito | Aberto |
 |---|---|---|---|---|---|
 ```
+
+## 8. Medição e anúncios
+
+Arquivos do módulo Tráfego. Sem ele as pastas não existem, e isso é normal. Em nenhum deles entra senha, token, chave de acesso nem dado de quem comprou.
+
+| Arquivo | O que guarda |
+|---|---|
+| `dados/rastreamento/contas.md` | As contas que os anúncios pedem e o id de cada uma. A mesma tabela vai para a seção "Marketing e anúncios" do `loja.md`: é por ela que se confere, antes de agir, que a conta aberta é a da loja |
+| `dados/rastreamento/conferencia.md` | A lista da base da medição, item por item: situação, como foi visto e a data. Um item só é "ok" quando foi visto na tela |
+| `rastreamento/` | Só com o rastreamento próprio: o programa, o banco, a configuração, o código do pixel e o passo a passo, com os nomes da loja |
+| `marketing/campanhas/<código>.md` | O plano de um teste: a conta, as campanhas, os anúncios, o endereço final de cada um com as UTMs, a configuração e o registro (aprovado, criada pausada, lida de volta, ativada). O `.json` ao lado é o mesmo plano para a leitura de volta |
+| `marketing/campanhas.md` | A lista dos testes e a situação de cada um |
+| `dados/painel/anuncios-<data>.json` | O que foi lido nas contas de anúncio para uma revisão |
+| `dados/painel/pedidos.json` | Os pedidos da loja resumidos por dia, produto e campanha de origem |
+| `marketing/resumos/<data>.md` | A revisão da semana. Arquivo com `-exemplo` no nome é ensaio com dados inventados e não conta como revisão |
+| `marketing/estrategia.md` | O plano do mês: proposta e, depois, a aprovação do usuário com a data |
+
+A campanha de um anúncio é reconhecida nos pedidos pelo código que vai em `utm_campaign`, escrito no plano. Mudar o nome da campanha na conta não quebra a leitura; mudar o endereço final do anúncio, sim.
