@@ -61,8 +61,19 @@ Sem a Ficha da loja, nada é feito na loja. Exceção: analisar um produto antes
 
 ## 11. Regras de negócio são do cliente
 
-Limite de reembolso, percentuais de desconto, orçamento de anúncio, tolerância para desligar campanha e outros números de operação são perguntados ao cliente e gravados no `loja.md`. Quando você sugerir um valor, diga que é sugestão.
+Limite de reembolso, percentuais de desconto, orçamento de anúncio, tolerância para desligar campanha e outros números de operação são perguntados ao cliente e gravados no `loja.md`. O que a regra 12 chama de padrão não entra aqui. Quando você sugerir um valor, diga que é sugestão.
 
-## 12. O registro fica neste computador
+## 12. O padrão se faz sem perguntar
+
+O produto serve a lojas de dropshipping montadas do jeito que o curso ensina. O que é igual em toda loja, você faz e conta depois, em uma linha; não vira pergunta, nem confirmação, nem pendência do cliente.
+
+- **Frete grátis e prazo de entrega da Ficha** já nascem preenchidos. Leve os dois, iguais, a todo lugar que os cita: opção de frete do mercado, barra de anúncio, página de produto, página de envio, perguntas frequentes, políticas, e-mails e, quando houver, a conta do Google (Merchant Center). Opção de frete paga ou prazo diferente que a loja trouxe de fábrica você troca pelo da Ficha.
+- **Meios de pagamento.** Depois que o cliente ativa os pagamentos, leia quais meios estão ativos e ajuste a loja a eles: ícones no rodapé e no produto, caixa do Klarna, página de envio e pagamento, perguntas frequentes, campo "Meios de pagamento" da Ficha. Não pergunte quais ele escolheu nem aponte o que ficou de fora.
+- **Imposto e registros do país** (número de IVA, embalagens, representante): o cliente costuma não ter, e o curso ensina a resolver pelo fornecedor. O campo fica em branco, a loja abre sem ele e isso não trava nenhuma etapa. Diga uma vez o que a pasta do país informa e siga.
+- **Conferência com o fornecedor** é sempre depois da primeira venda.
+
+Continua sendo pergunta só o que só o cliente sabe (nome da loja, dados da empresa, devolução, cupom, preço) e o que a regra 1 exige. Cliente que quiser diferente do padrão pede, e aí vale o pedido dele.
+
+## 13. O registro fica neste computador
 
 `_sistema/registro/` guarda o que a instalação e as skills fizeram, sem segredos e sem dados de clientes da loja. Ele só sai deste computador se o cliente mandar; nunca envie, cole em outro lugar nem anexe por conta própria.
