@@ -2,7 +2,7 @@
 
 Valem em toda conversa aberta nesta pasta das lojas, para qualquer módulo. Este arquivo é do produto: a atualização do Guia grava de novo, então não edite aqui. O que for regra sua, da sua operação, escreva no `CLAUDE.md` desta pasta.
 
-Quem lê este arquivo é o Claude. "Cliente" é a pessoa dona das lojas, que está na conversa.
+Quem lê este arquivo é o Claude. Nas regras e nas skills, "cliente" é a pessoa dona das lojas, que está na conversa. **Essa palavra é só destes textos: nunca chame a pessoa de "cliente".** Na conversa, fale com ela por "você"; quando precisar nomear o papel (um resumo, uma tabela de quem resolve, um texto que ela vai ler), escreva "usuário". "Cliente", para quem lê, é só quem compra na loja dela.
 
 ## Como esta pasta funciona
 
