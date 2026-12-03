@@ -189,6 +189,7 @@ Produtos analisados antes de existir loja.
 
 - As duas linhas "pretendido" só existem no arquivo da raiz: são o que o cliente respondeu antes de ter loja. A Ficha da loja parte delas, e o cliente confirma.
 - **Decisão**: `em análise`, `escolhido em AAAA-MM-DD: <motivo>` ou `descartado em AAAA-MM-DD: <motivo>`. Quem decide é o cliente.
+- Quem lê: o Guia (tipo de loja e país para a Ficha, candidatos e escolha na situação e no painel), o módulo Produtos (a página da loja que anuncia como referência do cadastro, o preço e o custo estimado), a Operação (a cotação troca o custo estimado na ficha de oferta; a folha não é reescrita), os Criativos (a loja e os anúncios do bloco como ponto de partida) e o Tráfego (preço e custo para a conta do produto).
 - **Folha**: o arquivo da análise do produto, em `candidatos/`. No caminho manual, sem o módulo Minerador, a coluna fica com `-`.
 - `candidatos/painel.html` é a página com as folhas, gerada pelo módulo Minerador; fica fora do git.
 - Quando a loja nasce depois da escolha, o escolhido é levado para o `candidatos.md` da loja e a linha da raiz ganha "(levado para a loja <subpasta>)".
