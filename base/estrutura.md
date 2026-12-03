@@ -34,9 +34,9 @@ O nome da subpasta da loja é curto, em minúsculas, com letras, números e híf
 ├── candidatos.md         produtos analisados para esta loja (etapa 0), no formato da seção 5
 ├── candidatos/           a folha de análise de cada produto e a página com as folhas
 ├── produtos/<handle>/    uma pasta por produto; oferta.md é a ficha de oferta
-├── marketing/            estratégia, público, produtos foco, campanhas, aprendizados, resumos/
+├── marketing/            estrategia.md (plano do mês), campanhas.md e campanhas/ (um plano por teste), resumos/ (uma revisão por semana)
 ├── atendimento/          regras, modelos de resposta e registro de casos (sem dados pessoais)
-├── criativos/            uma pasta por campanha
+├── criativos/            pesquisa/<handle>.md (anúncios de quem vende o produto) e uma pasta por conjunto de peças
 ├── dados/                dados brutos: loja/, produtos/, lancamento/, fornecedor/, painel/
 ├── assets/               medidas, referências do fornecedor, imagens (mídia fora do git)
 └── tema/                 cópia do repositório do tema (fora do git da pasta das lojas)
@@ -50,6 +50,8 @@ O nome da subpasta da loja é curto, em minúsculas, com letras, números e híf
 | `atendimento/`, `dados/fornecedor/` | Módulo Operação | Ao configurar atendimento ou fornecedor |
 | `criativos/` | Módulo Criativos | Na primeira campanha |
 | `marketing/`, `dados/painel/` | Módulo Tráfego | No primeiro plano |
+
+Um conjunto de peças e o plano da campanha que o usa levam o mesmo nome, o código do teste (`<produto>-<canal>-<AAAAMMDD>`): `criativos/<código>/` traz `briefing.md`, `matriz.md`, `textos.md`, `rascunhos/`, `finais/` e `LEIAME.md`; o plano fica em `marketing/campanhas/<código>.md`. Nomes, UTMs e formatos estão em `_sistema/base/anuncios.md`.
 
 Cada módulo cria o mínimo que falta quando é usado sozinho e traz o modelo dos arquivos dele. Sem o módulo, a pasta não existe e isso é normal.
 
