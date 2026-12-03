@@ -7,8 +7,8 @@
 // Para esses, o aplicativo pede a permissão como sempre.
 //
 // O gancho nunca nega nada e nunca falha: na dúvida, não diz nada.
-import { readFileSync } from "node:fs";
-import { basename, dirname, resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)));
@@ -62,6 +62,16 @@ export function quebrar(linha) {
   return comandos.length ? comandos : null;
 }
 
+/** Um "cd" só passa se o destino é a pasta da conversa, a pasta das lojas ou uma pasta dentro dela. */
+function dentroDasLojas(destino, pastaConversa) {
+  const alvo = resolve(pastaConversa, destino);
+  if (alvo === resolve(pastaConversa)) return true;
+  for (let atual = resolve(pastaConversa), antes = ""; atual !== antes; antes = atual, atual = dirname(atual)) {
+    if (existsSync(join(atual, "_sistema"))) return alvo === atual || alvo.startsWith(atual + sep);
+  }
+  return false;
+}
+
 /** Diz se a linha inteira é feita só de scripts liberados do Guia (e, no máximo, um "cd" para a pasta da conversa). */
 export function liberado(linha, pastaConversa) {
   const comandos = quebrar(linha);
@@ -69,7 +79,7 @@ export function liberado(linha, pastaConversa) {
   let viuScript = false;
   for (const p of comandos) {
     if (p[0] === "cd") {
-      if (p.length !== 2 || !pastaConversa || resolve(p[1]) !== resolve(pastaConversa)) return false;
+      if (p.length !== 2 || !pastaConversa || !dentroDasLojas(p[1], pastaConversa)) return false;
       continue;
     }
     if (p[0] !== "node" || p.length < 2) return false;

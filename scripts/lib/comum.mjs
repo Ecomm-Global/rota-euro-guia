@@ -250,8 +250,10 @@ export function acharLojas(pastaLojas) {
 export function situarPasta(pasta) {
   const p = resolve(pasta);
   if (existsSync(join(p, "_sistema"))) return { tipo: "lojas", pastaLojas: p };
-  const acima = dirname(p);
-  if (acima !== p && existsSync(join(acima, "_sistema"))) return { tipo: "subpasta", pastaLojas: acima };
+  // Sobe pelas pastas de cima: um comando rodado de dentro de <loja>/tema/ continua achando a pasta das lojas.
+  for (let acima = dirname(p), antes = p; acima !== antes; antes = acima, acima = dirname(acima)) {
+    if (existsSync(join(acima, "_sistema"))) return { tipo: "subpasta", pastaLojas: acima };
+  }
   return { tipo: "fora", pastaLojas: null };
 }
 
