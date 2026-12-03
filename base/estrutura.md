@@ -219,3 +219,36 @@ Como gravar uma linha de uso, de qualquer skill (o início da conversa informa a
 ```
 node "<pasta do Guia>/scripts/registro.mjs" uso --skill <nome> --loja <subpasta ou -> --pedido "<o que foi pedido>" --fez "<o que foi feito>" --sim "<onde pediu o sim, ou ->" --erro "<mensagem exata, ou ->" --proximo "<próximo passo>"
 ```
+
+## 7. Fornecedor e atendimento
+
+Arquivos do módulo Operação. Sem ele as pastas não existem, e isso é normal. Em nenhum deles entra nome, e-mail, telefone ou endereço de quem comprou, nem o contato pessoal de alguém do fornecedor.
+
+`dados/fornecedor/`:
+
+| Arquivo | O que guarda |
+|---|---|
+| `condicoes.md` | Quem é o fornecedor, por onde se fala com ele, em que idioma, depois de quantos dias úteis um pedido pago sem envio vira pergunta, e o que ele informou (prazo real, defeito e extravio, como se paga) |
+| `ficha-cotacao.md` | Uma parte por produto: link de referência, variantes, preço e o que o cadastro deixou "a confirmar com o fornecedor" |
+| `cotacoes/<data>-<handle>.md` | Cada pedido de cotação: o que foi vendido, as perguntas, a mensagem que o usuário enviou e a resposta |
+| `custos.md` | Só números de cotação, uma linha por produto e variante; a linha mais recente é a que vale |
+
+```markdown
+| Produto | Variante | Custo | Como veio na cotação | Envio ao país incluído | Prazo informado | Data da cotação | Fonte |
+|---|---|---|---|---|---|---|---|
+```
+
+O custo real entra também na ficha de oferta do produto (`produtos/<handle>/oferta.md`): a seção "Conta do produto" é refeita sem a marca de estimativa, e o que o fornecedor respondeu sai de "A confirmar com o fornecedor" e entra em "Confirmado pelo fornecedor". A folha de análise do produto não é reescrita.
+
+`atendimento/`:
+
+| Arquivo | O que guarda |
+|---|---|
+| `regras.md` | O que a Ficha diz, as quatro decisões do usuário (limite de reembolso sem perguntar, o que oferecer primeiro, cupom de compensação, alerta de contestações), o que a loja publica, e por onde as mensagens são lidas |
+| `respostas.md` | Um modelo de resposta por situação, no idioma da loja |
+| `registro.md` | Uma linha por caso tratado |
+
+```markdown
+| Data | Pedido | Situação | Produto | O que foi feito | Aberto |
+|---|---|---|---|---|---|
+```

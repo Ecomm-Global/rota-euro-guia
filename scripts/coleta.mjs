@@ -81,6 +81,13 @@ export function coletarLoja(pastaLoja) {
   folha("Plano do mês", join(pastaLoja, "marketing", "estrategia.md"));
   folha("Campanhas", join(pastaLoja, "marketing", "campanhas.md"));
   folha("Resumo da semana", maisRecente(join(pastaLoja, "marketing", "resumos")));
+  // Módulo Operação: o que o fornecedor (etapa 7) e o atendimento (etapa 10) deixam na pasta da loja.
+  folha("Fornecedor: condições", join(pastaLoja, "dados", "fornecedor", "condicoes.md"));
+  folha("Fornecedor: custos reais", join(pastaLoja, "dados", "fornecedor", "custos.md"));
+  folha("Fornecedor: última cotação", maisRecente(join(pastaLoja, "dados", "fornecedor", "cotacoes")));
+  folha("Atendimento: regras", join(pastaLoja, "atendimento", "regras.md"));
+  folha("Atendimento: respostas", join(pastaLoja, "atendimento", "respostas.md"));
+  folha("Atendimento: registro", join(pastaLoja, "atendimento", "registro.md"));
   try {
     for (const p of readdirSync(join(pastaLoja, "produtos"))) folha(`Oferta: ${p}`, join(pastaLoja, "produtos", p, "oferta.md"));
   } catch {

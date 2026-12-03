@@ -15,10 +15,10 @@ O Guia situa a loja pela tabela "Trilha" do `loja.md` e confere com a evidência
 | 4 | Produtos | Produtos | cadastrar-produto | Há ao menos um produto ativo, com fotos, na seção Produtos |
 | 5 | Prova social e ofertas | Produtos | ofertas | Cada item da lista da etapa está feito ou decidido com o usuário |
 | 6 | Lançamento | Loja | lancar-loja | Há relatório de conferência com veredito para abrir, pedido de teste concluído, e o estado diz que a loja está aberta |
-| 7 | Fornecedor | Operação | fornecedor | O estado cita como os pedidos chegam ao fornecedor; depois da primeira venda, há cotação dos produtos vendidos |
+| 7 | Fornecedor | Operação | cotacao-e-envios | O estado cita como os pedidos chegam ao fornecedor; depois da primeira venda, há cotação dos produtos vendidos (`dados/fornecedor/custos.md`) e o custo real está na ficha de oferta |
 | 8 | Medição | Tráfego | rastreamento | O estado cita a compra de teste chegando nas plataformas de anúncio e qual reforço de rastreamento foi escolhido |
 | 9 | Primeira campanha | Criativos e Tráfego | criativos, plano-de-campanha | Há um plano de campanha aprovado, os criativos dela e a campanha criada |
-| 10 | Operação | Tráfego e Operação | revisao-da-semana, plano-do-mes, atendimento | Existe o resumo da semana anterior e o plano do mês corrente está aprovado |
+| 10 | Operação | Tráfego e Operação | revisao-da-semana, plano-do-mes, atender-clientes | Existe o resumo da semana anterior, o plano do mês corrente está aprovado e o atendimento está configurado (`atendimento/regras.md` com as decisões do usuário e os modelos de resposta) |
 
 Como ler:
 
@@ -107,10 +107,15 @@ Tirar a senha da loja é do usuário.
 
 ### Etapa 7: Fornecedor
 
-1. Antes da primeira venda, nada de cotação: os dados do produto vêm das páginas que vendem o mesmo item.
-2. Depois da primeira venda de um produto, pedir a cotação dele ao fornecedor, com a quantidade real.
-3. Conectar o aplicativo do fornecedor à loja, se houver. Instalar é do usuário.
-4. Gravar o custo real e trocar a estimativa pela cotação. Pagar é sempre do usuário.
+1. Ligar a loja ao fornecedor: instalar o aplicativo dele na Shopify, se houver, e guardar por onde se fala com ele. Instalar é do usuário.
+2. Antes da primeira venda, nada de cotação: os dados do produto vêm das páginas que vendem o mesmo item e ficam marcados "a confirmar com o fornecedor". Essa lista não é pendência.
+3. Na primeira venda de um produto, pedir a cotação dele: o link de referência, as variantes vendidas, a quantidade e o país; o custo por variante com o envio incluído e a moeda; o prazo real de entrega; o que ele faz em caso de defeito e extravio; e os dados do produto que ficaram a confirmar.
+4. Quando a resposta chega, gravar o custo real, trocar a estimativa por ele na ficha de oferta do produto e refazer a conta do produto. Se a cotação veio em outra moeda, a conversão é a do meio com que o usuário paga.
+5. Custo que não fecha com o preço, ou prazo maior que o da Ficha: decidir antes de pagar o pedido. A Ficha e os textos da loja só mudam por decisão do usuário.
+6. Associar o produto da loja ao do fornecedor, variante por variante, conferindo cor e tamanho. Pagar é sempre do usuário.
+7. Acompanhar: pedido pago sem envio, envio sem código de rastreio e pedido fora do prazo da Ficha viram pergunta ao fornecedor.
+
+Com o módulo Operação, a skill `cotacao-e-envios` lê os pedidos, monta a ficha de cotação, redige a mensagem para o usuário enviar, grava o custo real e refaz a conta. Enviar a mensagem e pagar continuam sendo do usuário.
 
 ### Etapa 8: Medição
 
@@ -137,6 +142,18 @@ Rastreamento é o que faz a plataforma de anúncio saber qual anúncio gerou qua
 2. Todo mês: rever metas, produtos em foco e o plano do mês seguinte.
 3. Todo dia com loja aberta: responder clientes e acompanhar envios.
 
+O atendimento, sem o módulo:
+
+1. Decidir uma vez as regras da loja: até que valor se reembolsa sem pensar duas vezes quando há problema, o que se oferece primeiro (reembolso ou reenvio), se há cupom de compensação.
+2. Escrever, no idioma da loja, um modelo de resposta para cada situação comum: onde está o pedido, atraso, desistência, cancelamento, defeito ou item errado, troca, endereço, cupom, pagamento, pergunta antes da compra. Só com os valores da Ficha e das páginas publicadas.
+3. Ler a caixa do e-mail de atendimento todo dia, **inclusive a pasta Spam**. Responder sempre pelo endereço do domínio da loja.
+4. Em cada mensagem: achar o pedido no admin, ver envio e rastreio, e responder pelo modelo. Prazo vencido se diz com clareza; data nova não se inventa.
+5. Fala em banco, estorno ou advogado: responder no mesmo dia e resolver. Contestação se evita.
+6. Depois de cancelar um pedido ou aceitar uma desistência, mandar uma mensagem curta confirmando, além do e-mail automático da Shopify.
+7. Anotar cada caso com o número do pedido e o que foi feito, sem dados da pessoa, para ver o que se repete.
+
+Com o módulo Operação, a skill `atender-clientes` monta as regras e os modelos, lê a caixa pelo conector do Gmail, consulta o pedido e deixa cada resposta como rascunho. Enviar, reembolsar e cancelar continuam sendo do usuário.
+
 ## Ritmo
 
 O que se repete depois que a loja abre. O Guia só aponta; quem faz é o módulo da linha, ou o usuário pelo caminho manual.
@@ -145,8 +162,8 @@ O que se repete depois que a loja abre. O Guia só aponta; quem faz é o módulo
 |---|---|---|---|
 | toda semana, com campanha no ar | revisão dos anúncios | existe o resumo da semana anterior | Tráfego |
 | todo mês, com campanha no ar | plano do mês | o plano do mês corrente está aprovado | Tráfego |
-| loja aberta | atendimento | nenhum caso aberto há dias no registro de atendimento | Operação |
-| depois da primeira venda | envios e cotação | nenhum pedido pago sem envio há dias; produto vendido tem cotação | Operação |
+| loja aberta | atendimento | nenhum caso aberto há dias no registro de atendimento (`atendimento/registro.md`) | Operação |
+| depois da primeira venda | envios e cotação | nenhum pedido pago sem envio há dias; produto vendido tem cotação (`dados/fornecedor/custos.md`) | Operação |
 | sempre | cópia no GitHub | nada importante sem commit; o computador em dia com o GitHub | Guia |
 | sempre | arquivo de estado | o "Estado atual" não é mais antigo que a última linha do histórico; a tabela de pendências não tem item feito | Guia (organizar) |
 | sempre | produto atualizado | a base desta pasta está na versão do Guia instalado | Guia (atualizar) |
