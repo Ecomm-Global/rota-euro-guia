@@ -48,14 +48,14 @@ try {
         guardarRegras(pl, versao);
         const motivo = cmp < 0 ? `de ${gravada || "(sem versão)"} para ${versao}` : faltaRegras ? "o arquivo de regras faltava" : "a base faltava";
         registrarInstalacao(pl, "Base e regras gravadas de novo pelo início da conversa", "ok", motivo);
-        linhas.push(`Base e regras desta pasta gravadas de novo (${motivo}).${faltaRegras ? " As regras valem a partir da próxima conversa." : ""}`);
+        linhas.push(`Base e regras do Guia gravadas de novo nesta pasta (${motivo}).${faltaRegras ? " As regras valem a partir da próxima conversa." : ""}`);
       } catch (e) {
-        linhas.push(`AVISO: a base desta pasta está ${cmp < 0 ? "atrás do Guia instalado" : "incompleta"} e não consegui gravar de novo (${e.message}). Use a skill guia:atualizar.`);
+        linhas.push(`AVISO: a base do Guia nesta pasta está ${cmp < 0 ? "atrás do Guia instalado" : "incompleta"} e não consegui gravar de novo (${e.message}). Use a skill guia:atualizar.`);
       }
     } else if (cmp > 0) {
-      linhas.push(`AVISO: a base desta pasta (${gravada}) é mais nova que o Guia deste computador (${versao}). Este computador precisa da atualização: skill guia:atualizar.`);
+      linhas.push(`AVISO: a base do Guia nesta pasta (${gravada}) é mais nova que o Guia deste computador (${versao}). Este computador precisa da atualização: skill guia:atualizar.`);
     } else {
-      linhas.push(`Base e regras em dia (${versao}).`);
+      linhas.push(`Base e regras do Guia em dia (Guia ${versao}).`);
     }
 
     const instalacao = tabela(ler(join(pl, "_sistema", "registro", "instalacao.md")));
