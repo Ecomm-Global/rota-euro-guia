@@ -5,6 +5,7 @@
 //   node loja.mjs ficha     --loja <subpasta> --campo "País de venda" --valor "Alemanha" [--campo ... --valor ...]
 //   node loja.mjs etapa     --loja <subpasta> --n 3 --situacao "em andamento"
 //   node loja.mjs pendencia --loja <subpasta> --item "..." --etapa 2 --espera cliente|agente [--situacao "a fazer"|feito|decidido]
+//                           --item pode se repetir: a mesma situação, etapa e espera valem para todos
 //   node loja.mjs proximo   --loja <subpasta> --texto "..."
 //   node loja.mjs estado    --loja <subpasta> --campo "Loja" --valor "com senha"
 //   node loja.mjs secao     --loja <subpasta> --titulo "Tema" --linha "- linha 1" --linha "- linha 2" | --arquivo <texto.md>
@@ -23,8 +24,15 @@ import {
 // Argumentos: aqui --campo e --valor podem se repetir, então a leitura é própria.
 const bruto = process.argv.slice(2);
 const modo = bruto[0];
+// Sem modo, ou com --help: mostra o uso (o cabeçalho deste arquivo) e sai, para ninguém precisar ler o código.
+if (!modo || ["--help", "-h", "ajuda"].includes(modo)) {
+  const linhas = readFileSync(new URL(import.meta.url), "utf8").split("\n");
+  console.log(linhas.slice(0, linhas.findIndex((l) => !l.startsWith("//"))).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"));
+  process.exit(0);
+}
 const pares = [];
 const linhasDadas = []; // --linha pode se repetir (modo secao)
+const itensDados = []; // --item pode se repetir (modo pendencia)
 const unico = {};
 for (let i = 1; i < bruto.length; i++) {
   if (!bruto[i].startsWith("--")) continue;
@@ -33,6 +41,7 @@ for (let i = 1; i < bruto.length; i++) {
   if (nome === "campo") pares.push({ campo: valor, valor: "" });
   else if (nome === "valor" && pares.length) pares[pares.length - 1].valor = valor;
   else if (nome === "linha") linhasDadas.push(valor);
+  else if (nome === "item") itensDados.push(valor.trim());
   else unico[nome] = valor;
 }
 
@@ -149,23 +158,29 @@ if (modo === "criar") {
   process.stdout.write(`Etapa ${n}: ${s}.\n`);
 } else if (modo === "pendencia") {
   const texto = exigirLoja();
-  const item = String(unico.item || "").trim();
-  if (!item) sair("Falta --item.");
+  const itens = itensDados.filter(Boolean);
+  if (!itens.length) sair("Falta --item.");
   const s = String(unico.situacao || "a fazer").toLowerCase();
   if (!SITUACOES_PENDENCIA.includes(s)) sair(`--situacao deve ser: ${SITUACOES_PENDENCIA.join(", ")}.`);
   const linhas = tabela(secao(texto, "Pendências")).map((l) => [l["Item"], l["Etapa"], l["Situação"], l["Espera quem"]]);
-  const i = linhas.findIndex((l) => l[0].toLowerCase() === item.toLowerCase());
-  if (i >= 0) {
-    linhas[i][2] = s;
-    if (unico.espera) linhas[i][3] = unico.espera.toLowerCase();
-    if (unico.etapa) linhas[i][1] = unico.etapa;
-  } else {
-    const espera = String(unico.espera || "").toLowerCase();
-    if (!ESPERA.includes(espera)) sair(`--espera deve ser: ${ESPERA.join(" ou ")}.`);
-    linhas.push([item, unico.etapa || "", s, espera]);
+  // --item pode se repetir: a mesma situação, etapa e espera valem para todos, numa gravação só.
+  const feito = [];
+  for (const item of itens) {
+    const i = linhas.findIndex((l) => l[0].toLowerCase() === item.toLowerCase());
+    if (i >= 0) {
+      linhas[i][2] = s;
+      if (unico.espera) linhas[i][3] = unico.espera.toLowerCase();
+      if (unico.etapa) linhas[i][1] = unico.etapa;
+      feito.push(`Pendência atualizada: ${s}.`);
+    } else {
+      const espera = String(unico.espera || "").toLowerCase();
+      if (!ESPERA.includes(espera)) sair(`--espera deve ser: ${ESPERA.join(" ou ")} (pendência nova: "${item}"). Nada foi gravado.`);
+      linhas.push([item, unico.etapa || "", s, espera]);
+      feito.push("Pendência acrescentada.");
+    }
   }
   gravar(arquivo, gravarTabela(texto, "Pendências", ["Item", "Etapa", "Situação", "Espera quem"], linhas));
-  process.stdout.write(i >= 0 ? `Pendência atualizada: ${s}.\n` : "Pendência acrescentada.\n");
+  process.stdout.write(feito.join("\n") + "\n");
 } else if (modo === "proximo") {
   if (!unico.texto) sair("Falta --texto.");
   gravar(arquivo, definirEstado(exigirLoja(), "Próximo passo", unico.texto.replace(/\r?\n+/g, " ").trim()));
