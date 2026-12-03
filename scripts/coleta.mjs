@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import {
-  ARQUIVO_REGRAS, acharLojas, argumentos, compararVersao, etapasDaTrilha, ler, lerLoja, raizPlugin, rodar, sair,
+  ARQUIVO_REGRAS, acharLojas, argumentos, compararVersao, etapasDaTrilha, ler, lerCandidatos, lerLoja, raizPlugin, rodar, sair,
   situarPasta, tabela, versaoPlugin,
 } from "./lib/comum.mjs";
 import { gitDisponivel } from "./instalar.mjs";
@@ -54,6 +54,7 @@ export function coletarPasta(pastaLojas) {
     baseAtrasada: compararVersao(versaoGravada, versaoGuia) < 0,
     regras: existsSync(join(pastaLojas, ARQUIVO_REGRAS)),
     baseReservada: existsSync(join(pastaLojas, "_sistema", "base", "padroes")),
+    candidatos: lerCandidatos(pastaLojas),
     git,
     instalacao: {
       passos: instalacao.length,
@@ -74,6 +75,8 @@ export function coletarLoja(pastaLoja) {
   const folhas = [];
   const folha = (rotulo, arquivo) => arquivo && existsSync(arquivo) && folhas.push({ rotulo, arquivo: arquivo.replace(pastaLoja + "/", "") });
   folha("Histórico", join(pastaLoja, "historico.md"));
+  const candidatos = lerCandidatos(pastaLoja);
+  if (candidatos.total) folha(`Produtos analisados (${candidatos.total})`, join(pastaLoja, candidatos.pagina || "candidatos.md"));
   folha("Relatório de lançamento", maisRecente(join(pastaLoja, "dados", "lancamento")));
   folha("Plano do mês", join(pastaLoja, "marketing", "estrategia.md"));
   folha("Campanhas", join(pastaLoja, "marketing", "campanhas.md"));
@@ -100,6 +103,7 @@ export function coletarLoja(pastaLoja) {
     estadoDefasado: Boolean(loja.estado.atualizado && ultimaHist && ultimaHist.slice(2, 12) > loja.estado.atualizado),
     painel: existsSync(painel) ? { data: dataDe(painel), antigo: statSync(painel).mtimeMs < statSync(loja.arquivo).mtimeMs } : null,
     folhas,
+    candidatos,
   };
 }
 
@@ -112,7 +116,14 @@ function textoPasta(p) {
   else if (!p.git.repositorio) l.push("GIT: a pasta ainda não é um repositório");
   else l.push(`GIT: ${p.git.semCommit} arquivo(s) sem commit · cópia no GitHub: ${p.git.remoto ? "sim" : "não há"}${p.git.atras ? ` · ${p.git.atras} commit(s) atrás do GitHub` : ""}`);
   l.push(`INSTALAÇÃO: ${p.instalacao.passos} linha(s) no registro${p.instalacao.falhou.length ? " · FALHOU: " + p.instalacao.falhou.join(" | ") : ""}${p.instalacao.adiado.length ? " · adiado: " + p.instalacao.adiado.join(" | ") : ""}`);
+  l.push(textoCandidatos(p.candidatos, "CANDIDATOS (antes de existir loja)"));
   return l.join("\n");
+}
+
+function textoCandidatos(c, rotulo) {
+  if (!c.total) return `${rotulo}: nenhum produto analisado`;
+  const dito = [c.pais ? `país pretendido: ${c.pais}` : "", c.tipo ? `tipo de loja pretendido: ${c.tipo}` : ""].filter(Boolean).join(" · ");
+  return `${rotulo}: ${c.total} analisado(s) · escolhido(s): ${c.escolhidos.length ? c.escolhidos.map((x) => x.slice(0, 60)).join("; ") : "nenhum"} · ${c.emAnalise} em análise${dito ? " · " + dito : ""}`;
 }
 
 function textoLoja(j) {
@@ -134,6 +145,7 @@ function textoLoja(j) {
   l.push(`Próximo passo gravado: ${j.estado.proximo || "(nenhum)"}`);
   l.push(`Estado atual de ${j.estado.atualizado || "?"}${j.estadoDefasado ? " (mais antigo que o histórico: defasado)" : ""} · última linha do histórico: ${j.ultimaLinhaHistorico || "(vazio)"}`);
   l.push(j.painel ? `Painel: gerado em ${j.painel.data}${j.painel.antigo ? " (mais antigo que o loja.md: gerar de novo)" : ""}` : "Painel: ainda não gerado");
+  if (j.candidatos.total) l.push(textoCandidatos(j.candidatos, "Candidatos da loja (etapa 0)"));
   if (j.folhas.length) l.push("Folhas: " + j.folhas.map((x) => x.arquivo).join(", "));
   return l.join("\n");
 }

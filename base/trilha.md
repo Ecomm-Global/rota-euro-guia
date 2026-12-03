@@ -8,7 +8,7 @@ O Guia situa a loja pela tabela "Trilha" do `loja.md` e confere com a evidência
 
 | # | Etapa | Módulo | Skill | Pronta quando |
 |---|---|---|---|---|
-| 0 | Tipo de loja e primeiro produto | Minerador | analisar-produto | A Ficha traz tipo de loja e largura, e há ao menos um produto escolhido em `candidatos.md` ou cadastrado |
+| 0 | Tipo de loja e primeiro produto | Minerador | analisar-produto | A Ficha traz tipo de loja e largura, e há ao menos um produto escolhido no `candidatos.md` da loja (ou no da pasta das lojas, antes de ela existir) ou cadastrado |
 | 1 | Fundação | Guia | instalar | A pasta das lojas tem `_sistema/`, o arquivo de regras e o git; `_sistema/registro/instalacao.md` não tem passo com "falhou" |
 | 2 | Ficha da loja | Guia | ficha-da-loja | A Ficha mínima está preenchida: endereço .myshopify.com, tipo de loja, largura, público, país, idioma, frete, prazo, devolução e cupom |
 | 3 | Loja montada | Loja | montar-loja | O `loja.md` cita o tema ao vivo e o de prévia e o mercado do país com opção de frete; identidade, coleções, home, página de produto, rodapé e páginas legais do país estão feitos |
@@ -23,7 +23,7 @@ O Guia situa a loja pela tabela "Trilha" do `loja.md` e confere com a evidência
 Como ler:
 
 - **Etapa atual**: a primeira que não está pronta nem pulada, a partir da 1.
-- A etapa 0 não trava as seguintes: quem já tem loja ou produto pula.
+- A etapa 0 não trava as seguintes: quem já tem loja ou produto pula. Ela é a única que anda antes de existir loja: nesse caso a evidência é o `candidatos.md` da pasta das lojas, e a Ficha parte do país e do tipo de loja gravados nele.
 - As etapas 5 e 7 não travam as seguintes. A 6 trava a 9: não se anuncia loja com senha. A 8 vem antes da 9.
 - Sem evidência, a resposta é "não conferi", seguida de uma pergunta ao cliente. Não conclua que algo foi feito porque etapas seguintes existem.
 - Abrir empresa não é etapa desta trilha. Pergunte só se já está resolvido.
@@ -40,6 +40,8 @@ Para quem não tem o módulo da etapa. No modo guiado, quem executa é o cliente
 4. Para cada produto que interessar, abrir a página da loja que anuncia e anotar em `candidatos.md`: produto, link, país, tipo de loja e data.
 5. Conferir se o mesmo item aparece em mais de uma loja: é sinal de que os fornecedores o têm.
 6. Escolher o primeiro produto e marcar a decisão em `candidatos.md`.
+
+Com o módulo Minerador, os passos 3 a 5 saem do site: o cliente copia o bloco dos produtos pelo botão "Analisar com o Claude", cola na conversa e recebe uma folha de análise por produto. A escolha continua sendo dele.
 
 O preço de partida é o da loja de onde o produto veio. Custo, antes da primeira venda, é estimativa e fica marcado como estimativa.
 

@@ -20,7 +20,7 @@ const IGNORAR = [
   "# Segredos",
   ".env", ".env.*", "!.env.example", ".dev.vars", "*.pem",
   "# Gerado ou trazido pelo produto",
-  "_sistema/", "*/painel.html", "*/tema/", "node_modules/", ".DS_Store", "*.log",
+  "_sistema/", "*/painel.html", "*/candidatos/painel.html", "*/tema/", "node_modules/", ".DS_Store", "*.log",
 ];
 
 /** Grava a parte aberta da base e o arquivo de regras. Devolve a versão gravada. */
@@ -69,7 +69,7 @@ function recusar(pasta) {
   return "";
 }
 
-function gravarIgnorar(pastaLojas) {
+export function gravarIgnorar(pastaLojas) {
   const arquivo = join(pastaLojas, ".gitignore");
   const bloco = [MARCA_INI, ...IGNORAR, MARCA_FIM].join("\n");
   const atual = ler(arquivo);

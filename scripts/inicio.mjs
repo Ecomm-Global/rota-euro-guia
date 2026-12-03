@@ -5,9 +5,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  ARQUIVO_REGRAS, acharLojas, compararVersao, ler, lerLoja, raizPlugin, registrarInstalacao, situarPasta, tabela, versaoPlugin,
+  ARQUIVO_REGRAS, acharLojas, compararVersao, ler, lerCandidatos, lerLoja, raizPlugin, registrarInstalacao, situarPasta, tabela, versaoPlugin,
 } from "./lib/comum.mjs";
-import { gravarBase, guardarRegras } from "./instalar.mjs";
+import { gravarBase, gravarIgnorar, guardarRegras } from "./instalar.mjs";
 
 const LIMITE_LOJAS = 12;
 const linhas = [];
@@ -46,6 +46,7 @@ try {
       try {
         gravarBase(pl);
         guardarRegras(pl, versao);
+        gravarIgnorar(pl);
         const motivo = cmp < 0 ? `de ${gravada || "(sem versão)"} para ${versao}` : faltaRegras ? "o arquivo de regras faltava" : "a base faltava";
         registrarInstalacao(pl, "Base e regras gravadas de novo pelo início da conversa", "ok", motivo);
         linhas.push(`Base e regras do Guia gravadas de novo nesta pasta (${motivo}).${faltaRegras ? " As regras valem a partir da próxima conversa." : ""}`);
@@ -67,6 +68,11 @@ try {
     const lojas = acharLojas(pl).map(lerLoja).filter(Boolean);
     if (!lojas.length) {
       linhas.push("Lojas: nenhuma ainda. A skill guia:ficha-da-loja cria a primeira.");
+      const c = lerCandidatos(pl);
+      if (c.total) {
+        const dito = [c.pais ? `país pretendido: ${c.pais}` : "", c.tipo ? `tipo de loja pretendido: ${c.tipo}` : ""].filter(Boolean).join(", ");
+        linhas.push(`Etapa 0 (antes da loja): ${c.total} produto(s) analisado(s) em candidatos.md, ${c.escolhidos.length ? "escolhido(s): " + c.escolhidos.map((x) => x.slice(0, 60)).join("; ") : "nenhum escolhido ainda"}${dito ? ` (${dito})` : ""}.${c.escolhidos.length ? " A Ficha da loja parte daí." : ""}`);
+      }
     } else {
       linhas.push(`Lojas (${lojas.length}):`);
       for (const j of lojas.slice(0, LIMITE_LOJAS)) {

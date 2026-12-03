@@ -91,7 +91,7 @@ Executar cada passo: clicar, preencher, escolher, pagar, publicar. E dizer o que
 |---|---|
 | "me guia", "como faço esta etapa" | A etapa atual da loja |
 | "me guia na etapa 5" | A etapa pedida, avisando se uma anterior ainda trava (a 6 trava a 9; a 8 vem antes da 9) |
-| "ainda não sei o que vender" | A etapa 0, que funciona antes de existir loja; anote os produtos em `candidatos.md` |
+| "ainda não sei o que vender" | A etapa 0, que funciona antes de existir loja; anote os produtos em `candidatos.md`. Com o módulo Minerador, quem analisa é a skill `minerador:analisar-produto`, a partir do bloco copiado do site |
 
 ## O que não faz
 

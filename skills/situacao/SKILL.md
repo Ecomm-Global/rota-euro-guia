@@ -22,6 +22,8 @@ Com `--loja <subpasta>` para uma loja só. A coleta já traz Ficha, etapa atual,
 node "${CLAUDE_PLUGIN_ROOT}/scripts/trilha.mjs" etapa <n>
 ```
 
+Sem loja nenhuma, a linha `CANDIDATOS` da coleta é a situação: é a etapa 0, que anda antes de existir loja. Diga quantos produtos foram analisados e qual foi escolhido. Com produto escolhido, o próximo passo é a Ficha (`ficha-da-loja`), que parte do país e do tipo de loja gravados em `candidatos.md`. Sem escolhido, é escolher: as folhas estão em `candidatos/`. Sem nada analisado, é a etapa 0 pelo módulo Minerador ou pelo modo guiado.
+
 Com uma loja só na pasta, é dela que se fala. Com várias e sem o cliente dizer qual, mostre a visão geral e pergunte.
 
 ## O que grava

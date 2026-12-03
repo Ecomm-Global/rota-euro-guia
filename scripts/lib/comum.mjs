@@ -233,6 +233,31 @@ export function lerLoja(pastaLoja) {
 }
 
 /** Subpastas da pasta das lojas que têm loja.md (um nível abaixo). */
+/**
+ * Os candidatos de uma pasta (a pasta das lojas, antes de existir loja, ou a pasta de uma loja): o que o módulo
+ * Minerador ou o caminho manual da etapa 0 gravou em candidatos.md. Formato na seção 5 de estrutura.md.
+ */
+export function lerCandidatos(pasta) {
+  const arquivo = join(pasta, "candidatos.md");
+  const txt = ler(arquivo);
+  const linhas = tabela(txt).filter((l) => String(l["Produto"] || "").trim());
+  const dito = (rotulo) => {
+    const m = txt.match(new RegExp(`^- ${rotulo}:[ \\t]*(.+)$`, "m"));
+    return m ? m[1].trim() : "";
+  };
+  const decisao = (l) => String(l["Decisão"] || "").trim().toLowerCase();
+  const pagina = join(pasta, "candidatos", "painel.html");
+  return {
+    existe: Boolean(txt),
+    total: linhas.length,
+    escolhidos: linhas.filter((l) => decisao(l).startsWith("escolhido")).map((l) => l["Produto"]),
+    emAnalise: linhas.filter((l) => !decisao(l) || decisao(l).startsWith("em análise")).length,
+    pais: dito("País de venda pretendido"),
+    tipo: dito("Tipo de loja pretendido"),
+    pagina: existsSync(pagina) ? join("candidatos", "painel.html") : "",
+  };
+}
+
 export function acharLojas(pastaLojas) {
   let nomes = [];
   try {

@@ -11,7 +11,8 @@ Uma pasta só, escolhida pelo cliente na instalação. A conversa abre sempre ne
 ├── CLAUDE.md                     do cliente: regras da operação dele (opcional; o produto não mexe)
 ├── .claude/rules/rota-euro.md    regras do produto (gravado pela instalação, regravado na atualização)
 ├── .gitignore                    mídia, segredos e arquivos gerados ficam fora do git
-├── candidatos.md                 produtos analisados antes de existir loja
+├── candidatos.md                 produtos analisados antes de existir loja (etapa 0)
+├── candidatos/                   a folha de análise de cada produto, o bloco como chegou e a página com as folhas
 ├── _sistema/                     do produto; ninguém edita
 │   ├── base/                     regras.md, estrutura.md, trilha.md; padroes/, paises/ e aplicativos.md só com módulo
 │   ├── registro/instalacao.md    o que a instalação fez, passo a passo
@@ -30,6 +31,8 @@ O nome da subpasta da loja é curto, em minúsculas, com letras, números e híf
 ├── loja.md               arquivo de estado: Ficha, estado atual, trilha, pendências (modelo na seção 3)
 ├── historico.md          uma linha datada por etapa concluída, a mais recente embaixo
 ├── painel.html           página que o cliente abre; gerada pelo Guia a partir do loja.md
+├── candidatos.md         produtos analisados para esta loja (etapa 0), no formato da seção 5
+├── candidatos/           a folha de análise de cada produto e a página com as folhas
 ├── produtos/<handle>/    uma pasta por produto; oferta.md é a ficha de oferta
 ├── marketing/            estratégia, público, produtos foco, campanhas, aprendizados, resumos/
 ├── atendimento/          regras, modelos de resposta e registro de casos (sem dados pessoais)
@@ -169,14 +172,26 @@ Mais recente embaixo. Nada é apagado daqui.
 
 ## 5. `candidatos.md`
 
-Na raiz da pasta das lojas. Guarda produtos analisados antes de existir loja.
+Existe em dois lugares, com o mesmo formato: na raiz da pasta das lojas, para os produtos analisados antes de existir loja, e dentro da pasta de uma loja, para os analisados para ela. É a evidência da etapa 0.
 
 ```markdown
 # Candidatos
 
+Produtos analisados antes de existir loja.
+
+- País de venda pretendido: <país, ou "ainda não sei">
+- Tipo de loja pretendido: <uma das sete famílias, ou "ainda não sei">
+
 | Produto | Link | País | Tipo de loja | Analisado em | Folha | Decisão |
 |---|---|---|---|---|---|---|
+| <nome> | <página na loja que anuncia> | <onde os anúncios foram vistos> | <família do produto> | AAAA-MM-DD | candidatos/<arquivo>.md | em análise |
 ```
+
+- As duas linhas "pretendido" só existem no arquivo da raiz: são o que o cliente respondeu antes de ter loja. A Ficha da loja parte delas, e o cliente confirma.
+- **Decisão**: `em análise`, `escolhido em AAAA-MM-DD: <motivo>` ou `descartado em AAAA-MM-DD: <motivo>`. Quem decide é o cliente.
+- **Folha**: o arquivo da análise do produto, em `candidatos/`. No caminho manual, sem o módulo Minerador, a coluna fica com `-`.
+- `candidatos/painel.html` é a página com as folhas, gerada pelo módulo Minerador; fica fora do git.
+- Quando a loja nasce depois da escolha, o escolhido é levado para o `candidatos.md` da loja e a linha da raiz ganha "(levado para a loja <subpasta>)".
 
 ## 6. Registro
 

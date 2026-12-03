@@ -36,6 +36,8 @@ Todos os valores. E a decisão de quando a Ficha está boa.
 
 ### Loja nova
 
+0. Veja na coleta a linha `CANDIDATOS`. Se o cliente analisou produtos antes de ter loja (etapa 0), o `candidatos.md` da pasta guarda o país e o tipo de loja que ele disse pretender e o produto que escolheu. **Parta dali**: repita os dois valores e pergunte se continuam valendo, em vez de perguntar do zero. "Ainda não sei" não é valor: pergunte. O valor só entra na Ficha depois da confirmação dele. Se há produto escolhido, cite qual é.
+
 1. Combine o **nome da subpasta**: curto, em minúsculas, com letras, números e hífen. Não precisa ser o nome da loja. Se ele ainda não tem nome para a loja, use um provisório: ele serve só de título do arquivo. O campo "Nome da loja" da Ficha só recebe o nome definitivo, e até lá aparece como "(a preencher)".
 
    ```
@@ -63,6 +65,8 @@ Todos os valores. E a decisão de quando a Ficha está boa.
    ```
    node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" pendencia --loja <subpasta> --item "Resolver a abertura da empresa" --etapa 1 --espera cliente
    ```
+
+   Se havia produto escolhido antes da loja e o módulo Minerador está instalado, chame a skill `minerador:analisar-produto` para levar o escolhido para a pasta da loja nova. Sem o módulo, copie a linha do escolhido para `<loja>/candidatos.md`, no formato da seção 5 de `_sistema/base/estrutura.md`.
 
 4. Mostre a Ficha de volta, em tabela, com o que ficou "(a preencher)" separado em duas listas: o que falta para destravar a loja (Ficha mínima) e o que pode vir depois. Peça para ele conferir.
 
