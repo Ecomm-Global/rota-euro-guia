@@ -112,7 +112,7 @@ Tirar a senha da loja é do usuário.
 3. Na primeira venda de um produto, pedir a cotação dele: o link de referência, as variantes vendidas, a quantidade e o país; o custo por variante com o envio incluído e a moeda; o prazo real de entrega; o que ele faz em caso de defeito e extravio; e os dados do produto que ficaram a confirmar.
 4. Quando a resposta chega, gravar o custo real, trocar a estimativa por ele na ficha de oferta do produto e refazer a conta do produto. Se a cotação veio em outra moeda, a conversão é a do meio com que o usuário paga.
 5. Custo que não fecha com o preço, ou prazo maior que o da Ficha: decidir antes de pagar o pedido. A Ficha e os textos da loja só mudam por decisão do usuário.
-6. Associar o produto da loja ao do fornecedor, variante por variante, conferindo cor e tamanho. Pagar é sempre do usuário.
+6. Depois de cada venda, o fornecedor é avisado pelo canal dele; o pedido cotado é pago pelo usuário, na plataforma do fornecedor. Pagar é sempre do usuário. Se o aplicativo do fornecedor não associa os produtos sozinho, associar variante por variante, conferindo cor e tamanho.
 7. Acompanhar: pedido pago sem envio, envio sem código de rastreio e pedido fora do prazo da Ficha viram pergunta ao fornecedor.
 
 Com o módulo Operação, a skill `cotacao-e-envios` lê os pedidos, monta a ficha de cotação, redige a mensagem para o usuário enviar, grava o custo real e refaz a conta. Enviar a mensagem e pagar continuam sendo do usuário.
