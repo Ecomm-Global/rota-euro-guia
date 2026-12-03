@@ -19,7 +19,7 @@ export const FICHA_PADRAO = {
 export const FICHA_CAMPOS = [
   "Endereço .myshopify.com", "Nome da loja", "Domínio", "E-mail de atendimento", "Tipo de loja", "Largura",
   "Público", "País de venda", "Idioma", "Moeda", "Frete", "Prazo de entrega", "Devolução", "Cupom de boas-vindas",
-  "Cupom soma com desconto por quantidade", "Conta Google da loja", "Limite de reembolso do atendimento",
+  "Cupom soma com desconto por quantidade", "Meios de pagamento", "Conta Google da loja", "Limite de reembolso do atendimento",
   "Dados da empresa", "Tom dos textos", "Identidade visual", "Rastreamento", "Onde fica o DNS",
 ];
 export const FICHA_MINIMA = [

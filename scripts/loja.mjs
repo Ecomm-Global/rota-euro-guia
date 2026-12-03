@@ -10,6 +10,8 @@
 //   node loja.mjs estado    --loja <subpasta> --campo "Loja" --valor "com senha"
 //   node loja.mjs secao     --loja <subpasta> --titulo "Tema" --linha "- linha 1" --linha "- linha 2" | --arquivo <texto.md>
 //                           troca o corpo de uma seção livre: Tema, Marketing e anúncios, Ferramentas e acessos, Logins e contas
+//   node loja.mjs produto   --loja <subpasta> --nome "..." --handle <handle> [--preco "..."] [--colecao "..."] [--fornecedor "..."]
+//                           acrescenta ou atualiza uma linha da seção Produtos (a chave é o handle); --tirar remove a linha
 //   node loja.mjs historico --loja <subpasta> --skill <nome> --texto "..."
 //   node loja.mjs faxina    --loja <subpasta> [--simular]     move para o histórico as pendências feitas ou decididas
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
@@ -210,6 +212,28 @@ if (modo === "criar") {
   if (/^#{1,2} /m.test(corpo)) sair("O texto da seção não pode ter título de nível 1 ou 2 (# ou ##): ele quebraria o formato do loja.md.");
   gravar(arquivo, trocarSecao(exigirLoja(), titulo, corpo));
   process.stdout.write(`Seção "${titulo}" gravada.\n`);
+} else if (modo === "produto") {
+  const texto = exigirLoja();
+  const handle = String(unico.handle || "").trim();
+  if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(handle)) sair("Falta --handle <handle do produto na loja> (minúsculas, números e hífen).");
+  const limpo = (v) => String(v || "").replace(/\|/g, "/").replace(/\r?\n+/g, " ").trim();
+  const linhas = tabela(secao(texto, "Produtos")).map((l) => [l["Nome"], l["Handle"], l["Preço"], l["Coleção"], l["Fornecedor"]]);
+  const i = linhas.findIndex((l) => l[1] === handle);
+  if ("tirar" in unico) {
+    if (i < 0) sair(`Não há produto com o handle "${handle}" na seção Produtos. Nada foi mudado.`, 0);
+    linhas.splice(i, 1);
+  } else if (i >= 0) {
+    // Atualização: só muda o que foi passado.
+    if (unico.nome) linhas[i][0] = limpo(unico.nome);
+    if (unico.preco) linhas[i][2] = limpo(unico.preco);
+    if (unico.colecao) linhas[i][3] = limpo(unico.colecao);
+    if (unico.fornecedor) linhas[i][4] = limpo(unico.fornecedor);
+  } else {
+    if (!unico.nome) sair("Falta --nome: o nome do produto como está na loja.");
+    linhas.push([limpo(unico.nome), handle, limpo(unico.preco) || VAZIO, limpo(unico.colecao) || "-", limpo(unico.fornecedor) || VAZIO]);
+  }
+  gravar(arquivo, gravarTabela(texto, "Produtos", ["Nome", "Handle", "Preço", "Coleção", "Fornecedor"], linhas));
+  process.stdout.write(`Seção Produtos gravada: ${linhas.length} produto(s).\n`);
 } else if (modo === "historico") {
   exigirLoja();
   if (!unico.texto) sair("Falta --texto.");
@@ -235,7 +259,7 @@ if (modo === "criar") {
     process.stdout.write("Faxina gravada.\n");
   }
 } else {
-  sair("Uso: node loja.mjs criar|ficha|etapa|pendencia|proximo|estado|secao|historico|faxina --loja <subpasta> ...");
+  sair("Uso: node loja.mjs criar|ficha|etapa|pendencia|proximo|estado|secao|produto|historico|faxina --loja <subpasta> ...");
 }
 
 // O painel acompanha cada gravação: quem abre painel.html vê sempre o que está no loja.md.

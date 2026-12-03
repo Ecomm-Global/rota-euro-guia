@@ -81,6 +81,7 @@ Lido no início de toda conversa pelo script do Guia: só o presente, curto. O q
 | Devolução | (a preencher) |
 | Cupom de boas-vindas | (a preencher) |
 | Cupom soma com desconto por quantidade | não |
+| Meios de pagamento | (a preencher) |
 | Conta Google da loja | (a preencher) |
 | Limite de reembolso do atendimento | (a preencher) |
 | Dados da empresa | (a preencher) |

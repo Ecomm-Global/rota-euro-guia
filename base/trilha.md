@@ -12,7 +12,7 @@ O Guia situa a loja pela tabela "Trilha" do `loja.md` e confere com a evidência
 | 1 | Fundação | Guia | instalar | A pasta das lojas tem `_sistema/`, o arquivo de regras e o git; `_sistema/registro/instalacao.md` não tem passo com "falhou" |
 | 2 | Ficha da loja | Guia | ficha-da-loja | A Ficha mínima está preenchida: endereço .myshopify.com, tipo de loja, largura, público, país, idioma, frete, prazo, devolução e cupom |
 | 3 | Loja montada | Loja | montar-loja | O `loja.md` cita o tema ao vivo e o de prévia e o mercado do país com opção de frete; identidade, coleções, home, página de produto, rodapé e páginas legais do país estão feitos |
-| 4 | Produtos | Produtos | importar-produto | Há ao menos um produto ativo, com fotos, na seção Produtos |
+| 4 | Produtos | Produtos | cadastrar-produto | Há ao menos um produto ativo, com fotos, na seção Produtos |
 | 5 | Prova social e ofertas | Produtos | ofertas | Cada item da lista da etapa está feito ou decidido com o cliente |
 | 6 | Lançamento | Loja | lancar-loja | Há relatório de conferência com veredito para abrir, pedido de teste concluído, e o estado diz que a loja está aberta |
 | 7 | Fornecedor | Operação | fornecedor | O estado cita como os pedidos chegam ao fornecedor; depois da primeira venda, há cotação dos produtos vendidos |
@@ -81,7 +81,7 @@ Contas desta etapa: Claude e GitHub. A conta da Shopify é criada quando a loja 
 
 Um item por vez; cada um termina feito ou decidido com o cliente.
 
-1. Desconto por quantidade no produto, com os percentuais que o cliente definir. O desconto automático da Shopify conta as peças do carrinho inteiro, não as de um produto.
+1. Desconto por quantidade no produto, com os percentuais que o cliente definir: em Descontos, um desconto automático por degrau, do tipo valor de desconto em produtos, restrito ao produto e com quantidade mínima de itens. Restrito ao produto, ele conta só as peças dele; para todos os produtos, contaria o carrinho inteiro.
 2. Kits com produtos que se completam, só se o desconto do kit existir de verdade.
 3. Fotos do produto em uso. Foto gerada nunca é apresentada como foto de cliente; o título da seção é neutro.
 4. Avaliações só de clientes reais. Loja nova fica sem avaliações até tê-las.

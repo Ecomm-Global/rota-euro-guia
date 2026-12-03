@@ -4,7 +4,7 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import {
   ARQUIVO_REGRAS, acharLojas, argumentos, compararVersao, etapasDaTrilha, ler, lerCandidatos, lerLoja, raizPlugin, rodar, sair,
-  situarPasta, tabela, versaoPlugin,
+  secao, situarPasta, tabela, versaoPlugin,
 } from "./lib/comum.mjs";
 import { gitDisponivel } from "./instalar.mjs";
 
@@ -86,6 +86,11 @@ export function coletarLoja(pastaLoja) {
   } catch {
     /* sem produtos ainda */
   }
+  // A seção Produtos do loja.md (etapa 4) e, de cada produto, se já existe a ficha de oferta (etapa 5).
+  const produtos = tabela(secao(loja.texto, "Produtos")).filter((l) => String(l["Handle"] || "").trim()).map((l) => ({
+    nome: l["Nome"], handle: l["Handle"], preco: l["Preço"], colecao: l["Coleção"], fornecedor: l["Fornecedor"],
+    oferta: existsSync(join(pastaLoja, "produtos", l["Handle"], "oferta.md")),
+  }));
   const painel = join(pastaLoja, "painel.html");
   return {
     slug: loja.slug,
@@ -104,6 +109,7 @@ export function coletarLoja(pastaLoja) {
     painel: existsSync(painel) ? { data: dataDe(painel), antigo: statSync(painel).mtimeMs < statSync(loja.arquivo).mtimeMs } : null,
     folhas,
     candidatos,
+    produtos,
   };
 }
 
@@ -146,6 +152,7 @@ function textoLoja(j) {
   l.push(`Estado atual de ${j.estado.atualizado || "?"}${j.estadoDefasado ? " (mais antigo que o histórico: defasado)" : ""} · última linha do histórico: ${j.ultimaLinhaHistorico || "(vazio)"}`);
   l.push(j.painel ? `Painel: gerado em ${j.painel.data}${j.painel.antigo ? " (mais antigo que o loja.md: gerar de novo)" : ""}` : "Painel: ainda não gerado");
   if (j.candidatos.total) l.push(textoCandidatos(j.candidatos, "Candidatos da loja (etapa 0)"));
+  if (j.produtos.length) l.push(`Produtos da loja (${j.produtos.length}): ` + j.produtos.map((p) => `${p.nome} [${p.handle}] ${p.preco}${p.oferta ? ", com ficha de oferta" : ", SEM ficha de oferta"}`).join(" | "));
   if (j.folhas.length) l.push("Folhas: " + j.folhas.map((x) => x.arquivo).join(", "));
   return l.join("\n");
 }

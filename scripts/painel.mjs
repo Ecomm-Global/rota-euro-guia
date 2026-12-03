@@ -56,6 +56,9 @@ export function paginaPainel(j) {
   const ficha = preenchidos.length
     ? `<div class="rolagem"><table class="tabela"><tbody>${preenchidos.map(([c, v]) => `<tr><th scope="row">${h(c)}</th><td>${h(v)}</td></tr>`).join("")}</tbody></table></div>`
     : `<p class="vazio">A Ficha ainda está vazia.</p>`;
+  const produtos = (j.produtos || []).length
+    ? `<div class="rolagem"><table class="tabela"><tbody>${j.produtos.map((x) => `<tr><th scope="row">${h(x.nome)}</th><td>${h(x.preco || "")}</td><td>${x.oferta ? `<a href="${h(encodeURI(`produtos/${x.handle}/oferta.md`))}">ficha de oferta</a>` : "sem ficha de oferta"}</td></tr>`).join("")}</tbody></table></div>`
+    : `<p class="vazio">Nenhum produto cadastrado ainda.</p>`;
   const falta = j.faltaMinima.length
     ? `<p><b>Falta para destravar o trabalho na loja:</b> ${h(j.faltaMinima.join(", "))}.</p>`
     : "";
@@ -114,6 +117,11 @@ ${estilos()}
     <div class="etapas">
 ${etapas}
     </div>
+  </section>
+
+  <section class="peca">
+    <p class="rotulo">Produtos</p>
+    ${produtos}
   </section>
 
   <div class="grade">
