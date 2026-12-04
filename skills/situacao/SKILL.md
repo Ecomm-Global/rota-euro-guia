@@ -1,6 +1,6 @@
 ---
 name: situacao
-description: Diz onde cada loja está na trilha do Ecomm Global - Rota Euro, o que falta, o que espera o usuário e quais são os próximos passos, e encaminha o passo escolhido ao módulo certo ou ao modo guiado. Não altera a loja. Use para "onde estou", "o que faço agora", "o que falta nesta loja", "situação das lojas".
+description: Diz onde cada loja está na trilha do Ecomm Global - Rota Euro, o que falta, o que espera o usuário e quais são os próximos passos, e encaminha o passo escolhido ao módulo certo ou ao modo guiado. Quando o pedido é de um módulo que não está instalado (por exemplo "monte a minha loja" ou "cadastre este produto" só com o Guia), diz qual módulo falta, se é gratuito ou pago e o comando para instalar. Não altera a loja. Use para "onde estou", "o que faço agora", "o que falta nesta loja", "situação das lojas", e para pedido de módulo que não está instalado.
 allowed-tools: Bash(node *)
 ---
 
@@ -77,10 +77,28 @@ Pergunte qual passo ele quer. Depois do sim:
 
 1. Veja se a skill do passo está na lista de skills desta conversa (o nome vem com o módulo na frente, como `loja:montar-loja`).
 2. Se está, chame-a nesta conversa e passe o que já leu: a loja, o endereço .myshopify.com da Ficha e a pendência por extenso. Daí em diante valem as aprovações daquela skill.
-3. Se não está, use a skill `modo-guiado`: o caminho manual da etapa, um passo por vez. Não faça por conta própria o trabalho de um módulo que não está instalado.
+3. Se não está, o módulo não está instalado: siga "Módulo que falta", abaixo. Não faça por conta própria o trabalho de um módulo que não está instalado.
 4. Se o passo é do próprio Guia (instalação, Ficha, faxina, painel, atualização), chame a skill do Guia.
 
 Um passo por vez. Ao voltar, ofereça atualizar o quadro.
+
+### Módulo que falta
+
+Vale também quando o usuário pede direto algo de um módulo que não está nesta conversa ("monte a minha loja" só com o Guia instalado). Um módulo está instalado quando as skills dele aparecem na lista de skills desta conversa, com o nome do módulo na frente.
+
+| Módulo | O que faz | Para quem tem o curso | Comando no Terminal |
+|---|---|---|---|
+| Loja | monta a loja, o tema com prévia, o e-mail da loja e a conferência de lançamento | gratuito | `claude plugin install loja@rota-euro` |
+| Produtos | cadastra os produtos e monta as ofertas | gratuito | `claude plugin install produtos@rota-euro` |
+| Minerador | analisa produtos antes de escolher | pago, à parte | `claude plugin install minerador@rota-euro` |
+| Operação | fornecedor, envios e atendimento | pago, à parte | `claude plugin install operacao@rota-euro` |
+| Criativos | peças de anúncio | pago, à parte | `claude plugin install criativos@rota-euro` |
+| Tráfego | medição, campanhas e revisão | pago, à parte | `claude plugin install trafego@rota-euro` |
+
+Diga, em poucas linhas: qual módulo faz o que ele pediu, que ele não está instalado, se é gratuito para quem tem o curso ou pago à parte, e o comando, num bloco para copiar no Terminal. Depois do comando, uma **conversa nova** nesta pasta (a conversa aberta antes não enxerga o módulo novo) e a mesma frase do pedido. Se o comando responder com erro, o manual de instalação, no passo de instalar os módulos, diz o que fazer. Não cite preço nem link de compra: você não tem.
+
+- **Módulo gratuito (Loja, Produtos)**: oriente a instalar; não caia no caminho manual. Se ele preferir seguir sem o módulo, aí sim, o modo guiado. O que der para adiantar no Guia, ofereça nesta mesma conversa: a Ficha da loja, por exemplo, fica gravada e a montagem parte dela.
+- **Módulo pago**: diga que é opcional; sem ele, a etapa se faz pelo caminho manual (skill `modo-guiado`), se ele quiser.
 
 ### 4. Fechar
 

@@ -59,7 +59,7 @@ Não conferi
 
 Seção sem item não aparece. Se nada se aplica ainda (loja antes do lançamento), diga isso em uma frase e mostre a etapa atual.
 
-Depois, pergunte se ele quer começar por algum item e encaminhe como a skill `situacao` faz: skill do módulo se estiver instalada, `modo-guiado` se não.
+Depois, pergunte se ele quer começar por algum item e encaminhe como a skill `situacao` faz: skill do módulo se estiver instalada; se não, o módulo que falta, com o comando para instalar (Loja e Produtos são gratuitos), ou o `modo-guiado`, se ele preferir.
 
 ```
 node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill ritmo --loja <subpasta ou -> --pedido "<o que ele pediu>" --fez "<quantos itens atrasados, vencendo e em dia>" --sim "-" --erro "<mensagem exata, ou ->" --proximo "<o item escolhido, ou ->"

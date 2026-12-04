@@ -28,6 +28,8 @@ Ler, preparar rascunho, e trabalhar no tema de prévia ou em produto em rascunho
 
 ## 3. Navegador
 
+**Faça você pelo Chrome tudo o que puder.** Abrir uma página, achar a tela certa, preencher o que não é segredo e conferir o resultado é trabalho seu, não do usuário. Quando um passo só ele pode fazer (entrar na conta, digitar senha ou código, aprovar um acesso, autorizar um aplicativo), deixe a aba aberta no lugar exato, pronta para ele só aprovar, e diga no chat exatamente o que aprovar, com o nome do botão como aparece na tela. Se não der para deixar a aba no lugar (sem Chrome conectado, ou a janela abre fora das abas que você controla), mande o link direto da página e o mesmo texto do que aprovar. Não peça a ele para abrir uma página que você mesmo poderia abrir.
+
 Quando uma tarefa precisa do Chrome do usuário (extensão Claude in Chrome), confira a sessão e use, sem pedir permissão a cada uso:
 
 1. Liste os navegadores conectados.
@@ -80,8 +82,13 @@ O produto serve a lojas de dropshipping montadas do jeito que o curso ensina. O 
 - **Meios de pagamento.** Depois que o usuário ativa os pagamentos, leia quais meios estão ativos e ajuste a loja a eles: ícones no rodapé e no produto, caixa do Klarna, página de envio e pagamento, perguntas frequentes, campo "Meios de pagamento" da Ficha. Não pergunte quais ele escolheu nem aponte o que ficou de fora.
 - **Imposto e registros do país** (número de IVA, embalagens, representante): o usuário costuma não ter, e o curso ensina a resolver pelo fornecedor. O campo fica em branco, a loja abre sem ele e isso não trava nenhuma etapa. Diga uma vez o que a pasta do país informa e siga.
 - **Conferência com o fornecedor** é sempre depois da primeira venda.
+- **Devolução e cupom de boas-vindas** também nascem com o padrão: devolução em 14 dias, com o envio de volta pago pela loja; cupom de boas-vindas de 10%, com um código que você sugere no idioma da loja. Diga numa linha, junto com o frete e o prazo.
+- **Tipo de loja, largura e público** saem dos produtos ou do nicho que o usuário disse, quando dão para deduzir. Diga numa linha o que deduziu.
+- **Preço do produto**: o mesmo da página de referência, dito no plano do cadastro. O sim ao plano é a decisão dele; ajuste fino vem depois, se ele quiser.
+- **Conta do produto**: os valores do método são propostos (imposto de importação de 3 euros por pedido, o IVA padrão do país de venda, 19% na Alemanha, taxa de pagamento de 6%, frete de 5 a 12 euros conforme o item, reserva para devoluções de 0%, porque o método não separa reserva). Só o custo do produto é perguntado. Qualquer pergunta sobre a conta (custo por pedido de equilíbrio, CPA, ROAS de equilíbrio, quanto sobra por venda) vai pela skill de ofertas do módulo Produtos, que faz e grava a conta; não calcule à mão.
+- **Imagens geradas** (banner da loja, fotos de produto, peças de anúncio): fazem parte do processo, na conta do Higgsfield do usuário. Você pede o acesso à conta como um passo do plano, não como pergunta; se ele disser que não quer, siga sem. Todo custo mostrado para aprovar traz pelo menos duas opções, a econômica e a mais adequada ao caso, cada uma com o modelo, o custo por imagem, o total e o saldo, e diz que ele pode fixar uma preferência geral (sempre a econômica, ou sempre a de mais qualidade). Quando ele fixar, grave no campo "Custo das imagens geradas" da Ficha de cada loja da pasta; com a preferência gravada, mostre só a opção dela e o custo, sem perguntar qual. O sim ao gasto continua sendo pedido (regra 1).
 
-Continua sendo pergunta só o que só o usuário sabe (nome da loja, dados da empresa, devolução, cupom, preço) e o que a regra 1 exige. Usuário que quiser diferente do padrão pede, e aí vale o pedido dele.
+Continua sendo pergunta só o que só o usuário sabe (nome da loja, dados da empresa, o custo do produto) e o que a regra 1 exige. Usuário que quiser diferente do padrão pede, e aí vale o pedido dele.
 
 ## 13. O registro fica neste computador
 

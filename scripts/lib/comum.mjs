@@ -9,18 +9,21 @@ export const CATALOGO = "rota-euro";
 export const ARQUIVO_REGRAS = join(".claude", "rules", "rota-euro.md");
 export const VAZIO = "(a preencher)";
 
-// Valores com que toda Ficha nasce (padrão do produto, D123). O usuário pode trocar depois.
+// Valores com que toda Ficha nasce (padrão do produto, D123 e D204). O usuário pode trocar depois.
+// O cupom de boas-vindas também é padrão (10%), mas o código é escrito pelo agente no idioma da loja, quando o país é conhecido.
 export const FICHA_PADRAO = {
   "Frete": "Grátis",
   "Prazo de entrega": "8 a 12 dias úteis",
+  "Devolução": "14 dias, a loja paga o envio de volta",
   "Cupom soma com desconto por quantidade": "não",
+  "Custo das imagens geradas": "mostrar duas opções: a econômica e a mais adequada",
 };
 
 export const FICHA_CAMPOS = [
   "Endereço .myshopify.com", "Nome da loja", "Domínio", "E-mail de atendimento", "Tipo de loja", "Largura",
   "Público", "País de venda", "Idioma", "Moeda", "Frete", "Prazo de entrega", "Devolução", "Cupom de boas-vindas",
   "Cupom soma com desconto por quantidade", "Meios de pagamento", "Conta Google da loja", "Limite de reembolso do atendimento",
-  "Dados da empresa", "Tom dos textos", "Identidade visual", "Rastreamento", "Onde fica o DNS",
+  "Dados da empresa", "Tom dos textos", "Identidade visual", "Custo das imagens geradas", "Rastreamento", "Onde fica o DNS",
 ];
 export const FICHA_MINIMA = [
   "Endereço .myshopify.com", "Tipo de loja", "Largura", "Público", "País de venda", "Idioma",
@@ -190,6 +193,8 @@ export function lerLoja(pastaLoja) {
   const titulo = (texto.match(/^# (.+)$/m) || [])[1] || basename(pastaLoja);
   const ficha = {};
   for (const l of tabela(secao(texto, "Ficha"))) ficha[l["Campo"]] = l["Valor"] ?? "";
+  // Ficha de antes de um campo novo com padrão: o campo que nem existe na tabela vale o padrão.
+  if (Object.keys(ficha).length) for (const [c, v] of Object.entries(FICHA_PADRAO)) if (!(c in ficha)) ficha[c] = v;
   const estadoTxt = secao(texto, "Estado atual");
   const item = (rotulo) => {
     const m = estadoTxt.match(new RegExp(`^- ${rotulo}:\\s*(.*)$`, "mi"));

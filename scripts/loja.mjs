@@ -134,7 +134,8 @@ if (modo === "criar") {
     if (certo === "Tipo de loja" && valor && !FAMILIAS.some((f) => f.toLowerCase() === valor.toLowerCase())) sair(`Tipo de loja deve ser um destes: ${FAMILIAS.join(", ")}.`);
     atual[certo] = valor.trim() || VAZIO;
   }
-  texto = gravarTabela(texto, "Ficha", ["Campo", "Valor"], FICHA_CAMPOS.map((c) => [c, atual[c] ?? VAZIO]));
+  // Campo que a Ficha antiga nem tinha nasce com o padrão do produto, se houver; senão, "(a preencher)".
+  texto = gravarTabela(texto, "Ficha", ["Campo", "Valor"], FICHA_CAMPOS.map((c) => [c, atual[c] ?? FICHA_PADRAO[c] ?? VAZIO]));
   gravar(arquivo, texto);
   let loja = lerLoja(pastaLoja);
   // A etapa 2 acompanha a Ficha mínima; a pendência da Ficha fecha junto.

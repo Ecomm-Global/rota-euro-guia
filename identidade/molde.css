@@ -55,6 +55,12 @@ code, kbd { font-family: var(--letra-maquina); font-size: .84em; background: var
 .mod-trafego { --mod: var(--m-trafego); }
 .mod-minerador { --mod: var(--m-minerador); }
 
+/* Parte do índice dos manuais: filete e marcador na cor do módulo da parte (classe mod-*) */
+.parte { display: flex; flex-direction: column; gap: 6px; border-left: 4px solid var(--mod, var(--amarelo)); padding: 2px 0 2px 14px; margin-top: 14px; }
+.parte .etq { color: var(--apagado); }
+.parte .etq i { width: 10px; height: 10px; }
+.parte p { color: var(--apagado); max-width: 62ch; }
+
 /* Cartão */
 .peca { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--canto); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 a.peca { text-decoration: none; }
@@ -101,8 +107,8 @@ nav.lista { gap: 12px; }
 .texto figcaption { color: var(--apagado); font-size: .84rem; }
 .texto img { max-width: 100%; height: auto; border-radius: var(--canto-pequeno); border: 1px solid var(--linha); }
 
-/* Manual: passo numerado, com a faixa amarela em cima */
-.passo { background: var(--cartao); border: 1px solid var(--linha); border-top: 3px solid var(--amarelo); border-radius: var(--canto); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+/* Manual: passo numerado, com a faixa em cima na cor do módulo do manual (amarela sem módulo) */
+.passo { background: var(--cartao); border: 1px solid var(--linha); border-top: 3px solid var(--mod, var(--amarelo)); border-radius: var(--canto); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 .passo-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .passo-topo h2 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 1.3rem; }
 .passo-topo h2 .n { font-family: var(--letra-maquina); font-size: .7rem; font-weight: 600; text-transform: uppercase; background: var(--amarelo); color: var(--sobre-amarelo); border-radius: var(--canto-minimo); padding: 2px 6px; flex: none; }

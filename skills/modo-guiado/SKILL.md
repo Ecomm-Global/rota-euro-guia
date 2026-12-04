@@ -38,7 +38,7 @@ Executar cada passo: clicar, preencher, escolher, pagar, publicar. E dizer o que
 
 ## Como trabalha
 
-1. Diga qual etapa vai ser guiada e quantos passos ela tem. Na primeira vez em que guiar uma etapa, diga **uma vez** que existe um módulo que faz essa etapa por ele (o nome está na tabela "Etapas"), sem insistir e sem falar de preço. Para não repetir, grave:
+1. Diga qual etapa vai ser guiada e quantos passos ela tem. Na primeira vez em que guiar uma etapa, diga **uma vez** que existe um módulo que faz essa etapa por ele (o nome está na tabela "Etapas"), sem insistir e sem falar de preço. **Se o módulo é gratuito para quem tem o curso (Loja, para as etapas 3 e 6; Produtos, para as etapas 4 e 5) e o usuário não pediu o caminho manual**, não comece a guiar: diga que o módulo é gratuito, passe o comando para o Terminal (`claude plugin install loja@rota-euro` ou `claude plugin install produtos@rota-euro`) e que depois é uma conversa nova com a mesma frase do pedido. Guie só se ele preferir seguir sem o módulo. Para não repetir, grave:
 
    ```
    node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" historico --loja <subpasta> --skill modo-guiado --texto "etapa <n> iniciada pelo caminho manual; módulo <nome> citado."
@@ -60,7 +60,7 @@ Executar cada passo: clicar, preencher, escolher, pagar, publicar. E dizer o que
 
 4. Quando ele travar: pergunte o que a tela mostra, a frase exata do erro, e resolva aquele ponto. Se a ajuda pedir um dado da Ficha, leia da coleta; não invente.
 
-5. O que depender de valor que não está na Ficha (devolução, cupom, percentual de desconto, orçamento) vira pergunta a ele. Frete e prazo de entrega já estão na Ficha e não se perguntam. Texto legal sai de gerador de textos legais ou de advogado do país, nunca de você.
+5. O que depender de valor que não está na Ficha (percentual de desconto, orçamento) vira pergunta a ele. Frete, prazo de entrega, devolução e cupom de boas-vindas já estão na Ficha, com o padrão do produto, e não se perguntam. Texto legal sai de gerador de textos legais ou de advogado do país, nunca de você.
 
 6. Cada coisa que ficar para depois vira pendência:
 

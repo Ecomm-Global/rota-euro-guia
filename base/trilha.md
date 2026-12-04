@@ -98,7 +98,7 @@ Conferir antes de abrir:
 2. Frete, prazo e devolução iguais na Ficha, nas páginas de produto e nas políticas.
 3. Todos os links do menu e do rodapé funcionando.
 4. Nenhum texto de demonstração do tema, nenhum produto de exemplo, nenhum texto em outro idioma.
-5. E-mail da loja, nesta ordem: caixa de e-mail no domínio; registros de DNS; remetente da Shopify no endereço do domínio, autenticado; a caixa recebida e respondida pelo e-mail que o usuário lê todo dia; teste de ida e volta.
+5. E-mail da loja, nesta ordem: caixa de e-mail no domínio; registros de DNS, com o domínio ligado à loja e ao checkout; remetente da Shopify no endereço do domínio, autenticado. Ajuste final, que pode ficar para depois e não trava o lançamento: a caixa recebida e respondida pelo Gmail que o usuário lê todo dia, e o teste de ida e volta, com o e-mail pessoal dele como comprador.
 6. Domínio próprio no checkout.
 7. Um pedido de teste concluído até o pagamento, com a confirmação chegando do endereço do domínio.
 8. As pendências que o país de venda acrescenta.

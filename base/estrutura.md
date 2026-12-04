@@ -91,6 +91,7 @@ Lido no início de toda conversa pelo script do Guia: só o presente, curto. O q
 | Dados da empresa | (a preencher) |
 | Tom dos textos | (a preencher) |
 | Identidade visual | (a preencher) |
+| Custo das imagens geradas | mostrar duas opções: a econômica e a mais adequada |
 | Rastreamento | (a preencher) |
 | Onde fica o DNS | (a preencher) |
 
@@ -153,6 +154,7 @@ Atualizado em AAAA-MM-DD.
 |---|---|
 | Ficha, "Tipo de loja" | Moda, Casa, Beleza e bem-estar, Pets, Crianças, Presentes e datas, Variada |
 | Ficha, "Largura" | nichada (uma categoria só), big nicho (a família inteira); na família Variada, fica "não se aplica" |
+| Ficha, "Custo das imagens geradas" | mostrar duas opções: a econômica e a mais adequada (padrão); sempre a econômica; sempre a de mais qualidade |
 | Estado atual, "Loja" | ainda não criada, com senha, aberta |
 | Trilha, "Situação" | não começou, em andamento, pronta, pulada |
 | Pendências, "Situação" | a fazer, feito, decidido |
@@ -163,7 +165,7 @@ Atualizado em AAAA-MM-DD.
 - **Ficha mínima**, a que destrava o trabalho na loja: endereço .myshopify.com, tipo de loja, largura, público, país de venda, idioma, frete, prazo de entrega, devolução e cupom de boas-vindas. Nome da loja e e-mail de atendimento podem vir depois; até lá, nenhum texto que dependa deles.
 - **Etapa atual**: a primeira da Trilha que não está pronta nem pulada, a partir da etapa 1. A etapa 0 não trava as seguintes.
 - **Pendências** ficam em ordem de prioridade. Item "feito" ou "decidido" sai da tabela na faxina (skill organizar) e vai inteiro para o `historico.md`.
-- O valor dos campos de frete, prazo, devolução e cupom vale para a loja inteira e para as políticas.
+- O valor dos campos de frete, prazo, devolução e cupom vale para a loja inteira e para as políticas. Frete, prazo e devolução nascem com o padrão do produto; o cupom nasce proposto em 10%, com o código escrito pelo agente no idioma da loja.
 
 ## 4. `historico.md`
 
