@@ -53,7 +53,7 @@ Contas desta etapa: Claude e GitHub. A conta da Shopify é criada quando a loja 
 
 ### Etapa 2: Ficha da loja
 
-É feita pelo Guia (skill ficha-da-loja). Os valores vêm do usuário: nenhum é sugerido como se fosse fato.
+É feita pelo Guia (skill ficha-da-loja). Os valores vêm do usuário: nenhum é sugerido como se fosse fato. Quem pede para montar, começar ou iniciar a loja sem ter a Ficha passa por ela na mesma conversa, e a etapa 3 segue logo depois.
 
 ### Etapa 3: Loja montada
 

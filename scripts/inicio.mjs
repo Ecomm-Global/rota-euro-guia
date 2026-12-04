@@ -68,7 +68,7 @@ try {
 
     const lojas = acharLojas(pl).map(lerLoja).filter(Boolean);
     if (!lojas.length) {
-      linhas.push("Lojas: nenhuma ainda. A skill guia:ficha-da-loja cria a primeira.");
+      linhas.push("Lojas: nenhuma ainda. Se o usuário pedir para começar, iniciar ou montar a loja, é um caminho só, nesta mesma conversa: a Ficha primeiro (skill guia:ficha-da-loja) e, com ela mostrada, a montagem (skill loja:montar-loja, se o módulo Loja está instalado; senão, a etapa 3 pelo modo guiado). Não peça a ele para dizer outra frase entre uma e outra.");
       const c = lerCandidatos(pl);
       if (c.total) {
         const dito = [c.pais ? `país pretendido: ${c.pais}` : "", c.tipo ? `tipo de loja pretendido: ${c.tipo}` : ""].filter(Boolean).join(", ");

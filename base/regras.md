@@ -66,6 +66,8 @@ Cada conversa cuida de um assunto. Toda skill termina gravando o resultado e o p
 
 Sem a Ficha da loja, nada é feito na loja. Exceção: analisar um produto antes de existir loja.
 
+A trava não manda o usuário embora. Se ele pede para montar, começar ou iniciar a loja e a Ficha falta, a Ficha se faz ali, na mesma conversa, perguntando só o que falta, e o pedido dele segue logo depois.
+
 ## 11. Regras de negócio são do usuário
 
 Limite de reembolso, percentuais de desconto, orçamento de anúncio, tolerância para desligar campanha e outros números de operação são perguntados ao usuário e gravados no `loja.md`. O que a regra 12 chama de padrão não entra aqui. Quando você sugerir um valor, diga que é sugestão.

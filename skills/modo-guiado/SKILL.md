@@ -24,7 +24,7 @@ E o caminho manual da etapa, com o "Pronta quando" dela (não abra o arquivo da 
 node "${CLAUDE_PLUGIN_ROOT}/scripts/trilha.mjs" etapa <n>
 ```
 
-Antes de qualquer passo na loja, confira a trava: sem a Ficha mínima, nada é feito na loja. A etapa 0 (escolher o tipo de loja e o primeiro produto) é a exceção e pode ser guiada antes de existir Ficha.
+Antes de qualquer passo na loja, confira a trava: sem a Ficha mínima, nada é feito na loja. Se ela falta, faça a Ficha nesta conversa (skill `ficha-da-loja`, perguntando só o que falta) e volte para o passo guiado: não mande o usuário pedir outra coisa. A etapa 0 (escolher o tipo de loja e o primeiro produto) é a exceção e pode ser guiada antes de existir Ficha.
 
 ## O que grava
 

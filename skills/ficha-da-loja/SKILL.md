@@ -1,6 +1,6 @@
 ---
 name: ficha-da-loja
-description: Cria a pasta de uma loja e a Ficha dela (tipo de loja, país, idioma, frete, prazo, devolução, cupom e demais dados), ou completa e corrige uma Ficha que já existe. Use para "crie a ficha da minha loja", "loja nova", "complete a ficha", "mude o frete na ficha", "qual é a ficha da loja".
+description: Cria a pasta de uma loja e a Ficha dela (tipo de loja, país, idioma, frete, prazo, devolução, cupom e demais dados), ou completa e corrige uma Ficha que já existe. Use para "crie a ficha da minha loja", "loja nova", "começar uma loja do zero", "complete a ficha", "mude o frete na ficha", "qual é a ficha da loja".
 allowed-tools: Bash(node *)
 ---
 
@@ -108,6 +108,8 @@ No registro de uso vão os nomes dos campos, não os valores.
 - Não guarda senha, token ou dado de cliente da loja.
 
 ## Próximo passo
+
+**Ficha feita dentro de outro pedido.** Se o usuário pediu para montar a loja, começar ou iniciar, e a Ficha nasceu no caminho, não encerre aqui nem diga a frase do próximo passo: grave o histórico e o registro (seção "Ao terminar") e volte, na mesma resposta, para o pedido dele (a montagem segue do passo em que parou: a loja na Shopify). Sem o módulo Loja, siga para a etapa 3 pelo caminho manual do modo guiado.
 
 Com a Ficha mínima completa: a etapa 3, loja montada (módulo Loja, ou o caminho manual pelo modo guiado). Com a Ficha incompleta: o que falta, começando pelo endereço .myshopify.com. Para ver onde a loja está: "onde estou" (skill `situacao`).
 
