@@ -48,7 +48,7 @@ Abrir uma conversa nova depois da atualização: a versão nova só vale nas con
    | Mensagem | O que é | O que fazer |
    |---|---|---|
    | `Repository not found` ou `Failed to clone repository` num módulo | A conta do GitHub conectada neste computador não tem acesso ao repositório daquele módulo | Conferir se o convite do módulo foi aceito no GitHub e se a conta conectada (`gh auth status`) é a da compra. O Guia e os outros módulos seguem funcionando |
-   | `Dependency "base@rota-euro" is not installed` | Falta aceitar o convite da base, que chega junto com o do primeiro módulo | Aceitar o convite da base no GitHub e pedir a atualização de novo |
+   | `Dependency "base@rota-euro" is not installed` | Falta aceitar o convite da base, que chega junto com os do curso (Base, Loja, Produtos e o pacote do curso) | Aceitar o convite da base no GitHub e pedir a atualização de novo |
    | "O comando claude não foi encontrado" | O Claude Code de linha de comando não está instalado | Passo do comando `claude` no manual "Instalar no Mac" |
    | Falha de rede | Sem internet ou GitHub fora do ar | Tentar de novo mais tarde; nada foi mudado |
 

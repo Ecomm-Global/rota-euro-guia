@@ -38,7 +38,7 @@ Executar cada passo: clicar, preencher, escolher, pagar, publicar. E dizer o que
 
 ## Como trabalha
 
-1. Diga qual etapa vai ser guiada e quantos passos ela tem. Na primeira vez em que guiar uma etapa, diga **uma vez** que existe um módulo que faz essa etapa por ele (o nome está na tabela "Etapas"), sem insistir e sem falar de preço. **Se o módulo é gratuito para quem tem o curso (Loja, para as etapas 3 e 6; Produtos, para as etapas 4 e 5) e o usuário não pediu o caminho manual**, não comece a guiar: diga que o módulo é gratuito, passe o comando para o Terminal (`claude plugin install loja@rota-euro` ou `claude plugin install produtos@rota-euro`) e que depois é uma conversa nova com a mesma frase do pedido. Guie só se ele preferir seguir sem o módulo. Para não repetir, grave:
+1. Diga qual etapa vai ser guiada e quantos passos ela tem. Na primeira vez em que guiar uma etapa, diga **uma vez** que existe um módulo que faz essa etapa por ele (o nome está na tabela "Etapas"), sem insistir e sem falar de preço. **Se o módulo é gratuito para quem tem o curso (Loja, para as etapas 3 e 6; Produtos, para as etapas 4 e 5) e o usuário não pediu o caminho manual**, não comece a guiar: diga que o módulo é gratuito, passe o comando para o Terminal (`claude plugin install curso@rota-euro`, que instala de uma vez a Loja e os Produtos) e que depois é uma conversa nova com a mesma frase do pedido. Guie só se ele preferir seguir sem o módulo. Para não repetir, grave:
 
    ```
    node "${CLAUDE_PLUGIN_ROOT}/scripts/loja.mjs" historico --loja <subpasta> --skill modo-guiado --texto "etapa <n> iniciada pelo caminho manual; módulo <nome> citado."

@@ -68,7 +68,7 @@ try {
 
     const lojas = acharLojas(pl).map(lerLoja).filter(Boolean);
     if (!lojas.length) {
-      linhas.push("Lojas: nenhuma ainda. Se o usuário pedir para começar, iniciar ou montar a loja, é um caminho só, nesta mesma conversa: a Ficha primeiro (skill guia:ficha-da-loja) e, com ela mostrada, a montagem (skill loja:montar-loja, se ela está na lista de skills desta conversa). Não peça a ele para dizer outra frase entre uma e outra. Se a skill loja:montar-loja não está na lista, o módulo Loja não está instalado: diga logo na primeira resposta que a montagem é do módulo Loja, gratuito para quem tem o curso, com o comando para o Terminal (claude plugin install loja@rota-euro) e uma conversa nova depois; ofereça fazer a Ficha agora, que fica gravada (skill guia:situacao, seção Módulo que falta).");
+      linhas.push("Lojas: nenhuma ainda. Se o usuário pedir para começar, iniciar ou montar a loja, é um caminho só, nesta mesma conversa: a Ficha primeiro (skill guia:ficha-da-loja) e, com ela mostrada, a montagem (skill loja:montar-loja, se ela está na lista de skills desta conversa). Não peça a ele para dizer outra frase entre uma e outra. Se a skill loja:montar-loja não está na lista, o módulo Loja não está instalado: diga logo na primeira resposta que a montagem é do módulo Loja, gratuito para quem tem o curso, com o comando para o Terminal (claude plugin install curso@rota-euro, que instala de uma vez a Loja e os Produtos) e uma conversa nova depois; ofereça fazer a Ficha agora, que fica gravada (skill guia:situacao, seção Módulo que falta).");
       const c = lerCandidatos(pl);
       if (c.total) {
         const dito = [c.pais ? `país pretendido: ${c.pais}` : "", c.tipo ? `tipo de loja pretendido: ${c.tipo}` : ""].filter(Boolean).join(", ");
