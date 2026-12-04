@@ -71,7 +71,7 @@ Depois do sim:
 node "${CLAUDE_PLUGIN_ROOT}/scripts/instalar.mjs" .
 ```
 
-Repasse o resultado linha a linha, sem enfeitar: OK, ADIADO, PULADO ou FALHOU. "Base reservada: pulado" é normal para quem ainda não tem módulo; não trate como problema. Se algo falhou, mostre a mensagem exata e diga o que fazer; a mensagem já ficou no registro.
+Conte o resultado em poucas frases simples, sem enfeitar e sem repetir os termos técnicos de cada linha (eles ficam no registro): o que ficou pronto, o que ficou para depois e o que falhou. A linha dos padrões por tipo de loja e por país como "pulado" é normal para quem ainda não tem módulo e não é problema: diga só que eles chegam junto com o primeiro módulo. Se algo falhou, mostre a mensagem exata e diga o que fazer; a mensagem já ficou no registro.
 
 ### 4. Cópia privada no GitHub
 
@@ -79,10 +79,10 @@ Repasse o resultado linha a linha, sem enfeitar: OK, ADIADO, PULADO ou FALHOU. "
 node "${CLAUDE_PLUGIN_ROOT}/scripts/github.mjs" situacao
 ```
 
-- Com conta conectada e sem cópia: explique que a cópia é um repositório **privado** na conta dele, que guarda a pasta fora do computador, sem imagens, vídeos nem segredos. Pergunte se pode criar e com que nome (sugira o nome da pasta). Só depois do sim:
+- Com conta conectada e sem cópia: explique que a cópia é um repositório **privado** na conta dele, que guarda a pasta fora do computador, sem imagens, vídeos nem segredos. Pergunte só se pode criar; o nome não se pergunta: sem `--nome`, o script usa o nome da pasta (`--nome <nome>` só se ele pedir outro). Só depois do sim:
 
   ```
-  node "${CLAUDE_PLUGIN_ROOT}/scripts/github.mjs" criar --nome <nome>
+  node "${CLAUDE_PLUGIN_ROOT}/scripts/github.mjs" criar
   ```
 
 - Sem `gh` ou sem login, ou se ele disser não: grave o passo como adiado e siga.
@@ -101,7 +101,7 @@ Grave a linha de uso:
 node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill instalar --loja - --pedido "<o que ele pediu>" --fez "<o que ficou pronto e o que ficou adiado>" --sim "<onde ele disse sim: pasta, GitHub>" --erro "<mensagem exata, ou ->" --proximo "criar a Ficha da primeira loja"
 ```
 
-Então ofereça o próximo passo: criar a Ficha da primeira loja agora (skill `ficha-da-loja`), nesta mesma conversa.
+Então, se a pasta ainda não tem loja, siga direto para a Ficha da primeira loja (skill `ficha-da-loja`), nesta mesma conversa: diga em uma linha que ela é o passo seguinte, sem perguntar se ele quer criar agora.
 
 ## Modos
 
@@ -121,7 +121,7 @@ Então ofereça o próximo passo: criar a Ficha da primeira loja agora (skill `f
 
 ## Próximo passo
 
-Criar a Ficha da primeira loja: skill `ficha-da-loja`. Quem ainda não escolheu o que vender começa pela etapa 0 da trilha.
+Criar a Ficha da primeira loja: "crie a ficha da minha loja" (skill `ficha-da-loja`). Quem ainda não escolheu o que vender começa pela etapa 0 da trilha.
 
 ## Erros já corrigidos
 

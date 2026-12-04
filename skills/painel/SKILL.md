@@ -60,7 +60,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill painel --loja <sub
 
 ## Próximo passo
 
-O que o próprio painel mostra em "Próximos passos". Para decidir entre eles: skill `situacao`.
+O que o próprio painel mostra em "Próximos passos". Para decidir entre eles: "o que faço agora" (skill `situacao`).
 
 ## Erros já corrigidos
 

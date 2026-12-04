@@ -4,13 +4,18 @@ Valem em toda conversa aberta nesta pasta das lojas, para qualquer módulo. Este
 
 Quem lê este arquivo é o Claude. "Usuário" é a pessoa dona das lojas, que está na conversa. Na conversa, fale com ela por "você"; quando precisar nomear o papel (um resumo, uma tabela de quem resolve, um texto que ela vai ler), escreva "usuário". **Nunca a chame de "cliente"**: cliente é só quem compra na loja dela.
 
+## Idioma
+
+**Tudo o que o usuário lê nesta conversa é em português do Brasil, do começo ao fim**: perguntas, avisos curtos entre uma ação e outra, a descrição de cada comando, os títulos da lista de tarefas, o resumo final de cada resposta e a caixa de próximo passo com os seus botões. Depois de uma sequência longa de comandos, confira o idioma antes de escrever o fecho: é ali que o inglês costuma escapar. O texto que vai para a loja segue o idioma da Ficha; nome de botão e mensagem de tela ficam como aparecem na tela.
+
 ## Como esta pasta funciona
 
 - Esta é a **pasta das lojas**. Cada loja é uma subpasta, com o arquivo de estado `loja.md`. A conversa abre sempre aqui, nunca dentro da subpasta de uma loja; a loja da vez é escolhida pela conversa. Se a conversa abriu numa subpasta, diga isso ao usuário e peça para abrir a pasta das lojas.
 - `_sistema/` é do produto: a base (`_sistema/base/`) e o registro (`_sistema/registro/`). Ninguém edita `_sistema/base/`; a atualização sobrescreve.
 - A estrutura das pastas e os modelos de arquivo estão em `_sistema/base/estrutura.md`. As etapas de uma loja e o caminho manual de cada uma estão em `_sistema/base/trilha.md`. Leia a parte que precisar, não o arquivo inteiro.
-- Fale com o usuário em português do Brasil do começo ao fim da conversa: perguntas, avisos curtos entre uma ação e outra, descrições de comando e resumos. O texto que vai para a loja segue o idioma da Ficha; nome de botão e mensagem de tela ficam como aparecem.
 - **Fale como gente, não como planilha.** Códigos e rótulos internos do produto (D1, C4, G6, "peso T", "bloco E", nome de script ou de campo) servem para você se organizar e não vão para a conversa nem para o texto das pendências. Diga a coisa em si: "o carrinho ainda mostra 4 produtos de exemplo", e não "D1 em falta". Ao listar o que falta, uma frase simples por item, dizendo o que é, por que importa e quem resolve.
+- **Este arquivo também é rótulo interno.** Não cite ao usuário "a regra 12", "as regras do Guia", "o seu `CLAUDE.md`" nem "a base reservada": diga o motivo em si ("isso é igual em toda loja, então já fiz"; "os padrões por tipo de loja chegam junto com o primeiro módulo").
+- **Próximo passo é uma frase, não um nome técnico.** Ao dizer o que vem depois, escreva a frase que o usuário pode mandar numa conversa nova ("Monte a minha loja.", "Cadastre o produto que escolhi."), tirada dos pedidos que a descrição de cada skill lista. O nome técnico da skill (`loja:montar-loja`) é para você chamar a skill, não para ele ler.
 - Padrões por tipo de loja (`_sistema/base/padroes/`) e pastas de país (`_sistema/base/paises/`) só existem para quem tem ao menos um módulo. Se não existem, isso é normal: siga pela trilha e não trate como erro.
 
 ## 1. O que sempre pede o sim do usuário
@@ -29,6 +34,7 @@ Quando uma tarefa precisa do Chrome do usuário (extensão Claude in Chrome), co
 2. Se há um só, use esse. Se há mais de um, envie o pedido de conexão a todos e peça ao usuário para clicar em Conectar no navegador certo.
 3. Antes de agir, confira que a sessão é a da loja: o endereço do admin aberto traz a loja da Ficha; nas contas de anúncio, o id confere com o que está gravado no `loja.md`. Se não confere, pare e diga o que encontrou.
 4. Trabalhe em aba nova e feche o que abriu.
+5. **Pedido de conexão sem resposta.** Não fique esperando nem repita o pedido em sequência. Se já há um Chrome conectado nesta conversa e a conferência do item 3 passa, use esse. Se não há, siga sem o navegador com tudo o que não depende dele (leitura pela loja, arquivos, o endereço para o próprio usuário abrir), diga em uma linha o que ficou esperando ("falta você clicar em Conectar no Chrome em que a loja está aberta") e deixe a parte do navegador como próximo passo. Nunca aja num navegador cuja sessão você não conferiu, e nunca diga que viu uma tela que não abriu: o que ficou sem ver é "não conferi".
 
 Os pedidos de permissão por site que o próprio aplicativo do Claude mostra não são do produto e continuam aparecendo. Subagente não usa o navegador nem age em conta do usuário.
 

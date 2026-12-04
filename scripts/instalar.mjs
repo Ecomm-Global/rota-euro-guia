@@ -124,7 +124,7 @@ function baseReservada(pastaLojas) {
   } catch {
     /* registro ausente ou em outro formato: segue sem ele */
   }
-  if (!caminho) return ["pulado", "nenhum módulo instalado; a base reservada chega junto com o primeiro módulo"];
+  if (!caminho) return ["pulado", "nenhum módulo instalado; os padrões por tipo de loja e por país chegam junto com o primeiro módulo"];
   const r = rodar(process.execPath, [join(caminho, "scripts", "copiar.mjs"), pastaLojas]);
   return r.ok ? ["ok", r.saida] : ["falhou", r.erro || r.saida];
 }
@@ -196,7 +196,7 @@ async function principal() {
   if (a["sem-git"]) passo("Git", "pulado", "pedido na chamada");
   else passo("Git", ...prepararGit(pastaLojas));
 
-  passo("Base reservada", ...baseReservada(pastaLojas));
+  passo("Padrões por tipo de loja e por país", ...baseReservada(pastaLojas));
 
   process.stdout.write(linhas.join("\n") + "\n");
   process.stdout.write(`\nRegistro: ${join(pastaLojas, "_sistema", "registro", "instalacao.md")}\n`);

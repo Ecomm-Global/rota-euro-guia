@@ -60,7 +60,7 @@ Executar cada passo: clicar, preencher, escolher, pagar, publicar. E dizer o que
 
 4. Quando ele travar: pergunte o que a tela mostra, a frase exata do erro, e resolva aquele ponto. Se a ajuda pedir um dado da Ficha, leia da coleta; não invente.
 
-5. O que depender de valor que não está na Ficha (frete, prazo, devolução, cupom, percentual de desconto, orçamento) vira pergunta a ele. Texto legal sai de gerador de textos legais ou de advogado do país, nunca de você.
+5. O que depender de valor que não está na Ficha (devolução, cupom, percentual de desconto, orçamento) vira pergunta a ele. Frete e prazo de entrega já estão na Ficha e não se perguntam. Texto legal sai de gerador de textos legais ou de advogado do país, nunca de você.
 
 6. Cada coisa que ficar para depois vira pendência:
 
@@ -103,7 +103,7 @@ Executar cada passo: clicar, preencher, escolher, pagar, publicar. E dizer o que
 
 ## Próximo passo
 
-O passo seguinte da etapa, ou a etapa seguinte da trilha. Para o quadro completo: skill `situacao`.
+O passo seguinte da etapa, ou a etapa seguinte da trilha. Para o quadro completo: "onde estou" (skill `situacao`).
 
 ## Erros já corrigidos
 

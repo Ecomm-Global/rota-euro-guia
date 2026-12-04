@@ -61,7 +61,7 @@ Espera você
 - <decisão ou ação em aberto>
 
 Alertas
-- <Ficha mínima incompleta, instalação com passo que falhou, pasta sem cópia no GitHub, arquivos sem commit, estado defasado, pendências concluídas esperando faxina, ritmo atrasado>
+- <Ficha mínima incompleta, instalação com passo que falhou, pasta sem cópia de segurança no GitHub, mudanças ainda não guardadas (guarde você mesmo com `github.mjs guardar` e não leve isso ao usuário), estado defasado, pendências concluídas esperando faxina, ritmo atrasado>
 
 Não conferi
 - <o que ficou sem evidência>

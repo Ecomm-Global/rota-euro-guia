@@ -76,7 +76,7 @@ Aprovar o plano da faxina. E dizer, quando houver dúvida, se um item está mesm
 
 ## Próximo passo
 
-O que o "Próximo passo" do `loja.md` disser depois da faxina. Para o quadro completo: skill `situacao`.
+O que o "Próximo passo" do `loja.md` disser depois da faxina. Para o quadro completo: "onde estou" (skill `situacao`).
 
 ## Erros já corrigidos
 

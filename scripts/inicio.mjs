@@ -35,6 +35,7 @@ try {
       linhas.push(`ATENÇÃO: a conversa abriu numa subpasta. A pasta das lojas é ${pl}. Diga ao usuário para abrir o Claude nela; daqui a base e as outras lojas não são alcançadas.`);
     } else {
       linhas.push(`Pasta das lojas: ${pl}.`);
+      linhas.push("Idioma: tudo o que o usuário lê nesta conversa é em português do Brasil, inclusive o resumo final de cada resposta, os títulos da lista de tarefas e a caixa de próximo passo.");
     }
 
     const marca = join(pl, "_sistema", "versao-guia.txt");
