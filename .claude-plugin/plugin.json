@@ -1,7 +1,7 @@
 {
   "name": "guia",
   "displayName": "Guia Maestro",
-  "version": "0.5.10",
+  "version": "0.5.11",
   "description": "Ecomm Global - Rota Euro. Prepara a pasta das lojas, cria a Ficha, mostra onde cada loja está na trilha e conduz o próximo passo.",
   "author": { "name": "Ecomm Global - Rota Euro" },
   "keywords": ["shopify", "loja", "dropshipping", "europa"]

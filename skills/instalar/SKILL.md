@@ -98,10 +98,10 @@ Diga, em poucas linhas: o que ficou pronto, o que ficou adiado e como retomar ("
 Grave a linha de uso:
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill instalar --loja - --pedido "<o que ele pediu>" --fez "<o que ficou pronto e o que ficou adiado>" --sim "<onde ele disse sim: pasta, GitHub>" --erro "<mensagem exata, ou ->" --proximo "criar a Ficha da primeira loja"
+node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill instalar --loja - --pedido "<o que ele pediu>" --fez "<o que ficou pronto e o que ficou adiado>" --sim "<onde ele disse sim: pasta, GitHub>" --erro "<mensagem exata, ou ->" --proximo "começar a primeira loja (Ficha e montagem)"
 ```
 
-Então, se a pasta ainda não tem loja, siga direto para a Ficha da primeira loja (skill `ficha-da-loja`), nesta mesma conversa: diga em uma linha que ela é o passo seguinte, sem perguntar se ele quer criar agora.
+Então, se a pasta ainda não tem loja, siga direto para a primeira loja, nesta mesma conversa: diga em uma linha que o passo seguinte é a Ficha dela e faça a primeira pergunta da Ficha (skill `ficha-da-loja`), sem perguntar se ele quer começar agora. Com a Ficha mostrada, a conversa segue para a montagem. Se ele quiser parar, a frase para retomar é "Monte a minha loja.".
 
 ## Modos
 
@@ -121,7 +121,7 @@ Então, se a pasta ainda não tem loja, siga direto para a Ficha da primeira loj
 
 ## Próximo passo
 
-Criar a Ficha da primeira loja: "crie a ficha da minha loja" (skill `ficha-da-loja`). Quem ainda não escolheu o que vender começa pela etapa 0 da trilha.
+Começar a primeira loja: "Monte a minha loja." (começa pela Ficha, na mesma conversa, e segue para a montagem). Quem ainda não escolheu o que vender pode começar pela etapa 0 da trilha.
 
 ## Erros já corrigidos
 
